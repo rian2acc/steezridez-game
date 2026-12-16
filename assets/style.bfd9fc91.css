@@ -290,6 +290,7 @@ body.dashspd #hSpeed{display:none}
 #hDash[data-kind="thr"] .dwrap{width:142px}
 #hDash[data-kind="varg"] .dwrap{width:128px}
 #hDash[data-kind="egg"] .dwrap{width:124px}
+#hDash[data-kind="s51"] .dwrap{width:176px}
 #hDash .dsvg{width:100%;height:auto;overflow:visible}
 #hDash .dbtn{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:center}
 #hDash .dbtn.press{animation:dPress .22s var(--ease)}
@@ -306,7 +307,9 @@ body.touchmode.hasdash #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 
 .touchmode #hDash[data-kind="thr"] .dwrap{width:112px}
 .touchmode #hDash[data-kind="varg"] .dwrap{width:96px}
 .touchmode #hDash[data-kind="egg"] .dwrap{width:64px}
+.touchmode #hDash[data-kind="s51"] .dwrap{width:124px}
 body.touchmode.hasdash.dash-egg #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 250px)}
+body.touchmode.hasdash.dash-s51 #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 236px)}
 @media (prefers-reduced-motion:reduce){#hDash .dbtn.press,#hDash.flash .dsvg,#hDash.nudge .dwrap{animation:none}}
 #hGauge{top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:clamp(84px,17vh,150px);height:clamp(54px,10vh,88px)}
 .touchmode #hSpeed{left:50%;transform:translateX(-50%)}
