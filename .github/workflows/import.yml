@@ -1,0 +1,25 @@
+name: import
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and unpack
+        run: |
+          curl -fsSL -o /tmp/pub.enc "https://tmpfiles.org/dl/1797435102.024a4830e901c4d6/w9AX26RCgnHU/moped_pub.enc"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass pass:fc28147108332c6a09a4789c1965aaee -in /tmp/pub.enc -out /tmp/pub.tar.gz
+          mkdir -p /tmp/unpack && tar -xzf /tmp/pub.tar.gz -C /tmp/unpack
+          mkdir -p assets
+          cp /tmp/unpack/game/assets/game.12111bdb.js assets/game.12111bdb.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/game.12111bdb.js
+          git commit -m "Update MQi 200 model and enable all tricks" || true
+          git push
