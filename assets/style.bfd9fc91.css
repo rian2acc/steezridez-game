@@ -310,6 +310,19 @@ body.touchmode.hasdash #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 
 .touchmode #hDash[data-kind="s51"] .dwrap{width:124px}
 body.touchmode.hasdash.dash-egg #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 250px)}
 body.touchmode.hasdash.dash-s51 #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 236px)}
+#hDash[data-kind="mqi"] .dwrap{width:248px}
+#hDash[data-kind="mqi"]{--mqA:#3FE7FF;--mqB:#1B8FFF;--mqTrack:#163645}
+#hDash[data-kind="mqi"][data-mode="troll"]{--mqA:#FF6A3D;--mqB:#FF2D6F;--mqTrack:#40191B}
+#hDash[data-kind="mqi"] .mq-stroke{stroke:var(--mqA)}
+#hDash[data-kind="mqi"] .mq-track{stroke:var(--mqTrack)}
+#hDash[data-kind="mqi"] .mq-fill{fill:var(--mqA)}
+#hDash[data-kind="mqi"] .mq-text{fill:var(--mqA)}
+#hDash[data-kind="mqi"] .mq-btn{stroke:#2E4C5F}
+#hDash[data-kind="mqi"][data-mode="troll"] .mq-btn{stroke:var(--mqA)}
+#hDash[data-kind="mqi"] .mqi-note{display:none}
+#hDash[data-kind="mqi"][data-mode="city"] .mqi-note-city{display:block}
+#hDash[data-kind="mqi"][data-mode="troll"] .mqi-note-troll{display:block}
+.touchmode #hDash[data-kind="mqi"] .dwrap{width:168px}
 @media (prefers-reduced-motion:reduce){#hDash .dbtn.press,#hDash.flash .dsvg,#hDash.nudge .dwrap{animation:none}}
 #hGauge{top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:clamp(84px,17vh,150px);height:clamp(54px,10vh,88px)}
 .touchmode #hSpeed{left:50%;transform:translateX(-50%)}
