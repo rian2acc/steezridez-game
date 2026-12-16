@@ -1,0 +1,19 @@
+name: import-mqi
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch update
+        run: curl -fsSL "https://tmpfiles.org/dl/1797451517.f7b45bd1b919bb77/whA22NB17PVe/update.zip" -o /tmp/update.zip
+      - name: Apply update
+        run: |
+          unzip -o /tmp/update.zip -d .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/game.12111bdb.js assets/style.bfd9fc91.css
+          git diff --cached --quiet || git commit -m "Add MQi halo dashboard"
+          git push
