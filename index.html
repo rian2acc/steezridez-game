@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kaushan+Script&family=Unbounded:wght@400..900&display=swap">
 <link rel="stylesheet" href="assets/style.bfd9fc91.css">
+<link rel="stylesheet" href="assets/mp.css">
 
 </head>
 <body>
@@ -57,6 +58,7 @@
       <p class="hol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>Happy holidays. Christmas Village is open.</p>
       <div class="menu" id="menuMain">
         <button class="mitem go" id="bPlay"><span>Play</span><kbd>Enter</kbd></button>
+        <button class="mitem" id="bMulti"><span>Multiplayer</span><small>Race or Stunt with a friend</small></button>
         <button class="mitem" id="bGarage"><span>Garage</span><small>Bikes, mods, paint, your fit</small></button>
         <button class="mitem" id="bSet"><span>Settings</span><small>Sound, units, HUD layout</small></button>
         <button class="mitem" id="bHelp"><span>How to ride</span><small>Controls and tricks</small></button>
@@ -99,6 +101,37 @@
         <button class="btn small" id="gRand">Random paint</button>
         <button class="btn small" id="gReset">Factory paint</button>
         <button class="btn small primary" id="gBack">Save build</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="scrMulti" class="screen panel-wrap" hidden>
+    <div class="panel mp-panel">
+      <div class="mp-head"><h2>Multiplayer</h2><button class="btn small ghost" id="mpClose">Back</button></div>
+      <div id="mpHome">
+        <p class="lead">Create a lobby or join a friend with a lobby code.</p>
+        <label class="mp-label" for="mpName">Your name</label>
+        <input id="mpName" class="mp-input" maxlength="16" placeholder="Rider" autocomplete="off" spellcheck="false">
+        <div class="mp-row"><button class="btn primary" id="mpCreate">Create lobby</button></div>
+        <div class="mp-or"><span>or join a lobby</span></div>
+        <div class="mp-joinrow">
+          <input id="mpCodeIn" class="mp-input mp-code" maxlength="8" placeholder="LOBBY CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Lobby code">
+          <button class="btn" id="mpJoin">Join</button>
+        </div>
+        <p id="mpMsg" class="mp-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div id="mpLobby" hidden>
+        <div class="mp-codebox"><span>Lobby code</span><b id="mpCodeShow">-----</b><button class="btn small" id="mpCopy">Copy</button></div>
+        <p class="mp-hint" id="mpRoleHint">Share this code with your friend.</p>
+        <div class="mp-settings">
+          <label>Mode <select id="mpMode"><option value="stunt">Stunt – most points in the time</option><option value="race">Race – first to the finish</option></select></label>
+          <label>Map <select id="mpStage"></select></label>
+          <label id="mpTimeWrap">Time (seconds) <input id="mpTime" type="number" min="10" max="300" step="5" value="60"></label>
+          <label id="mpDistWrap" hidden>Distance <select id="mpDist"><option value="500">500 m</option><option value="1000" selected>1000 m</option><option value="2000">2000 m</option></select></label>
+        </div>
+        <div class="mp-players"><h3>Players <span id="mpCount">1/4</span></h3><ul id="mpPlayers"></ul></div>
+        <div class="mp-row"><button class="btn primary" id="mpStart" disabled>Start match</button><button class="btn ghost" id="mpLeave">Leave lobby</button></div>
+        <p id="mpLobbyMsg" class="mp-msg" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -169,8 +202,8 @@
       <h2>Credits</h2>
       <div class="credits">
         <p class="crrole">Created and owned by</p>
-        <p class="crname"><a href="mailto:anspruchsvollwilderhai@gmail.com">Steezridez</a></p>
-        <p class="crsub">TikTok · @steezridez</p>
+        <p class="crname"><a href="https://github.com/rian2acc" target="_blank" rel="noopener">rian2acc</a></p>
+        <p class="crsub">GitHub · <a href="https://github.com/rian2acc" target="_blank" rel="noopener">github.com/rian2acc</a></p>
         <p class="crsub">Email · <a href="mailto:anspruchsvollwilderhai@gmail.com">anspruchsvollwilderhai@gmail.com</a></p>
       </div>
       <div class="row"><button class="btn" id="bCreditsBack">Back</button></div>
@@ -241,11 +274,33 @@
     </div>
   </section>
 
+  <div id="mpHud" hidden>
+    <div class="mp-hud-top">
+      <div class="mp-hud-mode"><b id="mpHudMode">STUNT</b><span id="mpHudInfo">60s</span></div>
+      <div class="mp-hud-timer" id="mpHudTimer">60.0</div>
+      <div class="mp-hud-actions"><button class="btn small ghost" id="mpEndBtn" hidden>End match</button><button class="btn small ghost" id="mpQuitBtn">Leave</button></div>
+    </div>
+    <div class="mp-hud-board" id="mpHudBoard"></div>
+    <div class="mp-hud-msg" id="mpHudMsg" hidden></div>
+  </div>
+  <div id="mpCountdown" hidden><div class="mp-cd-num" id="mpCdNum">3</div><div class="mp-cd-sub" id="mpCdSub"></div></div>
+  <div id="mpResult" hidden>
+    <div class="mp-result-card">
+      <p class="mp-result-kicker" id="mpResKicker">STUNT RESULT</p>
+      <h2 id="mpResTitle">You win!</h2>
+      <p class="mp-result-sub" id="mpResSub"></p>
+      <ol class="mp-result-list" id="mpResList"></ol>
+      <div class="mp-row"><button class="btn primary" id="mpBackLobby">Back to lobby</button><button class="btn ghost" id="mpResLeave">Leave</button></div>
+    </div>
+  </div>
+
   <div id="wipe" aria-hidden="true"><i></i></div>
   <div id="rotate">Turn your phone sideways to ride.</div>
 </div>
 <script data-sg src="assets/sg.13c884f3.js"></script>
 <script data-sg src="assets/game.12111bdb.js"></script>
+<script src="assets/peerjs.min.js"></script>
+<script src="assets/mp.js"></script>
 
 </body>
 </html>
