@@ -293,6 +293,14 @@ body.dashspd #hSpeed{display:none}
 #hDash[data-kind="varg"] .dwrap{width:128px}
 #hDash[data-kind="egg"] .dwrap{width:124px}
 #hDash[data-kind="s51"] .dwrap{width:176px}
+#hDash[data-kind="flash"] .dwrap{width:178px}
+#hDash[data-kind="tal"] .dwrap{width:178px}
+#hDash[data-kind="zoma"] .dwrap{width:184px}
+#hDash[data-kind="rogue"] .dwrap{width:176px}
+#hDash[data-kind="vr4"] .dwrap{width:196px}
+#hDash[data-kind="yx"] .dwrap{width:184px}
+#hDash[data-kind="sleigh"] .dwrap{width:196px}
+#hDash[data-kind="vexa"] .dwrap{width:184px}
 #hDash .dsvg{width:100%;height:auto;overflow:visible}
 #hDash .dbtn{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:center}
 #hDash .dbtn.press{animation:dPress .22s var(--ease)}
