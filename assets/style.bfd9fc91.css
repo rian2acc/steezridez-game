@@ -110,6 +110,8 @@ kbd{font:700 11px/1 var(--ui);border:1px solid var(--line2);border-bottom-width:
 .panel p.crrole{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .panel p.crname{font-size:clamp(22px,4vh,30px);font-weight:900;color:var(--text);letter-spacing:-.01em;word-break:break-word}
 .panel p.crsub{font-size:14px;color:var(--mute)}
+.credits a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22);transition:color .2s,border-color .2s}
+.credits a:hover,.credits a:focus-visible{color:var(--hazard);border-color:var(--hazard)}
 @media (max-width:540px){.set{grid-template-columns:minmax(0,1fr)}}
 .seg{display:flex;gap:4px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;width:max-content;max-width:100%;box-sizing:border-box}
 .seg button{font:600 13px/1 var(--ui);padding:.65em .85em;border:0;border-radius:7px;background:transparent;color:var(--mute);cursor:pointer;transition:background-color .2s,color .2s}
