@@ -1006,6 +1006,41 @@
     else sendToHost({ t: 'back' });
   }
 
+  /* ---------- Save reset ---------- */
+  function bindSaveReset() {
+    const btn = $('bResetSave');
+    const msg = $('resetSaveMsg');
+    if (!btn) return;
+    let armed = false;
+    let timer = null;
+    const disarm = () => {
+      armed = false;
+      if (timer) { clearTimeout(timer); timer = null; }
+      btn.classList.remove('confirm');
+      btn.textContent = 'Delete save & all data';
+      if (msg) msg.textContent = '';
+    };
+    btn.addEventListener('click', () => {
+      if (!armed) {
+        armed = true;
+        btn.classList.add('confirm');
+        btn.textContent = 'Click again to delete everything';
+        if (msg) msg.textContent = 'This cannot be undone.';
+        timer = setTimeout(disarm, 6000);
+        return;
+      }
+      disarm();
+      try { localStorage.clear(); } catch (e) {}
+      try { sessionStorage.clear(); } catch (e) {}
+      location.reload();
+    });
+    const scr = $('scrSet');
+    if (scr) {
+      const mo = new MutationObserver(() => { if (scr.hidden && armed) disarm(); });
+      mo.observe(scr, { attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
+
   /* ---------- Wiring ---------- */
   function bindUI() {
     const multiBtn = $('bMulti');
@@ -1062,6 +1097,7 @@
     if ($('mpBackLobby')) $('mpBackLobby').addEventListener('click', returnToLobby);
     if ($('mpResLeave')) $('mpResLeave').addEventListener('click', () => leaveAll(true));
     if ($('mpStart')) $('mpStart').textContent = 'Start match';
+    bindSaveReset();
     populateStages();
   }
 
