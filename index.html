@@ -2,17 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Steezridez is a free browser motorcycle wheelie game. Balance the gas, hold long wheelies, unlock bikes and parts, and race friends in multiplayer.">
 <title>Steezridez</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steezridez">
+<meta property="og:title" content="Steezridez">
+<meta property="og:description" content="Balance the gas, hold long wheelies, unlock bikes and parts, and race friends in multiplayer.">
+<meta property="og:url" content="https://rian2acc.github.io/steezridez-game/">
+<meta property="og:image" content="https://rian2acc.github.io/steezridez-game/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steezridez motorcycle wheelie game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Steezridez">
+<meta name="twitter:description" content="Balance the gas, hold long wheelies, unlock bikes and parts, and race friends in multiplayer.">
+<meta name="twitter:image" content="https://rian2acc.github.io/steezridez-game/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kaushan+Script&family=Unbounded:wght@400..900&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kaushan+Script&family=Unbounded:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kaushan+Script&family=Unbounded:wght@400..900&display=swap"></noscript>
 <link rel="stylesheet" href="assets/style.bfd9fc91.css?v=typhoon-2">
-<link rel="stylesheet" href="assets/mp.css">
+<link rel="stylesheet" href="assets/mp.css?v=hardening-1">
 
 </head>
 <body>
@@ -58,7 +73,7 @@
       <h1 class="logo" aria-label="Steezridez"><span class="ln" data-split>Steez</span><span class="ln" data-split>ridez</span></h1>
       <i class="slash" aria-hidden="true"></i>
       <p class="riding">Riding the <b id="tBike">Wasp X</b> on <b id="tSpot">Beach Boulevard</b></p>
-      <p class="hol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>Happy holidays. Christmas Village is open.</p>
+      <p class="hol" id="tHoliday" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>Happy holidays. Christmas Village is open.</p>
       <div class="menu" id="menuMain">
         <button class="mitem go" id="bPlay"><span>Play</span><kbd>Enter</kbd></button>
         <button class="mitem" id="bGarage"><span>Garage</span><small>Bikes, mods, paint, your fit</small></button>
@@ -120,19 +135,19 @@
     <div class="panel mp-panel">
       <div class="mp-head"><h2>Multiplayer</h2><button class="btn small ghost" id="mpClose">Back</button></div>
       <div id="mpHome">
-        <p class="lead">Create a lobby or join a friend with a lobby code.</p>
+        <p class="lead">Create a lobby or join a friend with a 6-character lobby code.</p>
         <label class="mp-label" for="mpName">Your name</label>
         <input id="mpName" class="mp-input" maxlength="16" placeholder="Rider" autocomplete="off" spellcheck="false">
         <div class="mp-row"><button class="btn primary" id="mpCreate">Create lobby</button></div>
         <div class="mp-or"><span>or join a lobby</span></div>
         <div class="mp-joinrow">
-          <input id="mpCodeIn" class="mp-input mp-code" maxlength="8" placeholder="LOBBY CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Lobby code">
+          <input id="mpCodeIn" class="mp-input mp-code" maxlength="6" placeholder="6-CHAR CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="6-character lobby code">
           <button class="btn" id="mpJoin">Join</button>
         </div>
         <p id="mpMsg" class="mp-msg" role="status" aria-live="polite"></p>
       </div>
       <div id="mpLobby" hidden>
-        <div class="mp-codebox"><span>Lobby code</span><b id="mpCodeShow">-----</b><button class="btn small" id="mpCopy">Copy</button></div>
+        <div class="mp-codebox"><span>Lobby code</span><b id="mpCodeShow">------</b><button class="btn small" id="mpCopy">Copy</button></div>
         <p class="mp-hint" id="mpRoleHint">Share this code with your friend.</p>
         <div class="mp-settings">
           <label>Mode <select id="mpMode"><option value="stunt">Stunt – most points in the time</option><option value="race">Race – first to the finish</option></select></label>
@@ -193,6 +208,16 @@
         <span>Reset</span><div class="row"><button class="btn small" id="bPhysReset">Reset physics</button></div>
         <span>HUD</span>
         <div class="row"><button class="btn small" id="bHud">Customize HUD</button></div>
+        <span class="setsec">Save data</span>
+        <p class="setnote">Export your save to a file or text, and import it on this or another device. The page reloads after an import.</p>
+        <div class="row">
+          <button class="btn small" id="bSaveExport" type="button">Export save</button>
+          <button class="btn small" id="bSaveDownload" type="button">Download file</button>
+          <button class="btn small" id="bSaveImport" type="button">Import save</button>
+          <input id="saveFile" type="file" accept=".json,application/json,text/plain" hidden>
+          <span class="resetmsg" id="saveMsg" role="status" aria-live="polite"></span>
+        </div>
+        <textarea id="saveBox" rows="3" spellcheck="false" hidden style="width:100%;margin-top:8px;box-sizing:border-box;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical" placeholder="Exported save appears here. Paste a save here, then press Import save."></textarea>
         <span class="setsec">Delete save</span>
         <p class="setnote">Deletes your cash, bikes, parts, paint, records, redeemed codes, settings and all local data. This cannot be undone.</p>
         <div class="row"><button class="btn small dangerBtn" id="bResetSave" type="button">Delete save &amp; all data</button><span class="resetmsg" id="resetSaveMsg" role="status" aria-live="polite"></span></div>
@@ -223,7 +248,6 @@
         <p class="crrole">Created and owned by</p>
         <p class="crname"><a href="https://github.com/rian2acc" target="_blank" rel="noopener">rian2acc</a></p>
         <p class="crsub">GitHub · <a href="https://github.com/rian2acc" target="_blank" rel="noopener">github.com/rian2acc</a></p>
-        <p class="crsub">Email · <a href="mailto:anspruchsvollwilderhai@gmail.com">anspruchsvollwilderhai@gmail.com</a></p>
       </div>
       <div class="row"><button class="btn" id="bCreditsBack">Back</button></div>
     </div>
@@ -319,10 +343,10 @@
   <div id="wipe" aria-hidden="true"><i></i></div>
   <div id="rotate">Turn your phone sideways to ride.</div>
 </div>
-<script data-sg src="assets/sg.13c884f3.js"></script>
-<script data-sg src="assets/game.12111bdb.js?v=typhoon-2"></script>
-<script src="assets/peerjs.min.js"></script>
-<script src="assets/mp.js"></script>
+<script data-sg src="assets/sg.13c884f3.js?v=hardening-1"></script>
+<script data-sg src="assets/game.12111bdb.js?v=hardening-1"></script>
+<script src="assets/peerjs.min.js?v=hardening-1"></script>
+<script src="assets/mp.js?v=hardening-1"></script>
 
 </body>
 </html>

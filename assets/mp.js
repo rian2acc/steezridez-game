@@ -1,5 +1,5 @@
 /* Steezridez multiplayer: PeerJS lobbies over the static GitHub Pages build.
-   The host is authoritative. Guests connect with a 5-letter lobby code. */
+   The host is authoritative. Guests connect with a 6-character lobby code. */
 (() => {
   'use strict';
 
@@ -8,20 +8,40 @@
   const PREFIX = 'steezmp1-';
   const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const MAX_PLAYERS = 4;
-  const PEER_OPTS = {
-    debug: 0,
-    config: {
-      iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:global.stun.twilio.com:3478' }
-      ]
-    }
+  /* TURN relay for strict networks. Put your own TURN credentials here, or set
+     window.STEEZY_TURN = { urls, username, credential } before a peer is created.
+     Never commit real credentials to the repository. */
+  const TURN_PLACEHOLDER = {
+    urls: 'turn:YOUR_TURN_HOST:3478',
+    username: 'YOUR_TURN_USERNAME',
+    credential: 'YOUR_TURN_PASSWORD'
   };
+  function activeTurn() {
+    const custom = window.STEEZY_TURN;
+    const t = custom && custom.urls && custom.username && custom.credential ? custom : TURN_PLACEHOLDER;
+    const joined = String(t.urls) + ' ' + String(t.username) + ' ' + String(t.credential);
+    return /YOUR_/.test(joined) ? null : { urls: t.urls, username: t.username, credential: t.credential };
+  }
+  function peerOptions() {
+    const iceServers = [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:global.stun.twilio.com:3478' }
+    ];
+    const turn = activeTurn();
+    if (turn) iceServers.push(turn);
+    return { debug: 0, config: { iceServers } };
+  }
   const STAGE_FALLBACK = [
     ['docks', 'Container Docks'], ['beach', 'Beach Boulevard'], ['highway', 'Highway'],
     ['underpass', 'Underpass'], ['downtown', 'Downtown Strip'], ['sunset', 'Sunset Cliffs'],
     ['doku', 'Doku City'], ['rue', 'Rue Lumière'], ['palms', 'Palm Heights'], ['xmas', 'Christmas Village']
   ];
+  const MAX_MSG_BYTES = 2048;
+  const MAX_HOST_MSG_BYTES = 8192;
+  const MAX_SCORE_RATE = 170000;
+  const MAX_DIST_RATE = 190;
+  const MAX_SCORE_TOTAL = 50000000;
+  const MAX_DIST_TOTAL = 200000;
 
   const state = {
     role: null,
@@ -47,6 +67,38 @@
   function defaultLobby() {
     return { hostId: '', status: 'lobby', settings: defaultSettings(), players: [] };
   }
+  function isPlainMsg(msg, maxBytes) {
+    if (!msg || typeof msg !== 'object' || Array.isArray(msg)) return false;
+    if (typeof msg.t !== 'string') return false;
+    try {
+      const s = JSON.stringify(msg);
+      if (!s || s.length > maxBytes) return false;
+    } catch (e) { return false; }
+    return true;
+  }
+  function finiteNum(v) {
+    return typeof v === 'number' && isFinite(v) ? v : null;
+  }
+  function peerErrorText(err, action) {
+    const type = err && err.type ? String(err.type) : '';
+    const map = {
+      'browser-incompatible': 'This browser does not support multiplayer.',
+      'network': 'Network problem. Check your internet connection.',
+      'peer-unavailable': 'Lobby not found. Check the 6-character code and try again.',
+      'server-error': 'Cannot reach the lobby server. Try again in a moment.',
+      'socket-error': 'Cannot reach the lobby server. Check your connection.',
+      'socket-closed': 'The connection to the lobby server closed. Try again.',
+      'unavailable-id': 'That lobby code is already in use. Please try again.',
+      'webrtc': 'Cannot build a direct connection. Check your firewall or network.',
+      'negotiation-failed': 'The connection failed. Please try again.',
+      'ssl-unavailable': 'Secure connections are not available in this browser.',
+      'invalid-id': 'The lobby code is not valid.',
+      'invalid-key': 'Multiplayer is not set up correctly.',
+      'disconnected': 'Connection lost. Trying to reconnect.'
+    };
+    const base = map[type] || 'Connection error. Check your connection and try again.';
+    return action ? action + ' ' + base : base;
+  }
   function cleanName(v) {
     const s = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 16);
     return s || 'Rider';
@@ -59,11 +111,11 @@
     return name;
   }
   function normalizeCode(v) {
-    return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
   }
   function randomCode() {
     let out = '';
-    for (let i = 0; i < 5; i++) out += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+    for (let i = 0; i < 6; i++) out += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
     return out;
   }
   function peerIdFor(code) { return PREFIX + code; }
@@ -193,7 +245,7 @@
     if (state.peer) { try { state.peer.destroy(); } catch (e) {} state.peer = null; }
     state.code = code;
     state.myId = peerIdFor(code);
-    const peer = new Peer(state.myId, PEER_OPTS);
+    const peer = new Peer(state.myId, peerOptions());
     state.peer = peer;
     peer.on('open', () => {
       if (state.peer !== peer || state.role !== 'host') return;
@@ -225,12 +277,13 @@
     peer.on('error', err => {
       if (state.peer !== peer) return;
       setBusy('mpCreate', false);
-      if (err && err.type === 'unavailable-id' && attempt < 4) {
+      if (err && err.type === 'unavailable-id' && attempt < 6) {
         startHostPeer(randomCode(), attempt + 1);
         return;
       }
       if (err && err.type === 'disconnected') return;
-      showHomeMsg('Could not create lobby: ' + (err && err.type ? err.type : 'network error'), true);
+      if (err && err.type === 'unavailable-id') showHomeMsg('All lobby codes are busy right now. Please try again in a moment.', true);
+      else showHomeMsg(peerErrorText(err, 'Could not create the lobby.'), true);
       if (state.role === 'host') {
         closePeer();
         state.lobby = defaultLobby();
@@ -244,7 +297,7 @@
   function setupHostConn(conn) {
     let playerId = null;
     conn.on('data', msg => {
-      if (state.role !== 'host' || !msg || typeof msg !== 'object') return;
+      if (state.role !== 'host' || !isPlainMsg(msg, MAX_MSG_BYTES)) return;
       if (msg.t === 'hello') {
         if (state.lobby.status !== 'lobby') {
           try { conn.send({ t: 'error', msg: 'A match is already running.' }); } catch (e) {}
@@ -272,22 +325,56 @@
       if (!entry || entry.conn !== conn) return;
       const player = entry.player;
       if (msg.t === 'state') {
-        player.score = Math.max(0, Number(msg.score) || 0);
-        player.distance = Math.max(0, Number(msg.distance) || 0);
+        const m = state.match;
+        if (!m || !m.active || m.ended) return;
+        const score = finiteNum(msg.score);
+        const distance = finiteNum(msg.distance);
+        if (score === null || distance === null || score < 0 || distance < 0) return;
+        if (msg.finished !== undefined && typeof msg.finished !== 'boolean') return;
+        let finishTime = null;
+        if (msg.finishTime != null) {
+          finishTime = finiteNum(msg.finishTime);
+          if (finishTime === null || finishTime < 0) return;
+        }
+        if (score > MAX_SCORE_TOTAL || distance > MAX_DIST_TOTAL) return;
+        if (score < player.score - 0.5 || distance < player.distance - 0.5) return;
+        const elapsed = Math.max(0.5, (performance.now() - m.startPerf) / 1000) + 1.5;
+        if (score > Math.min(MAX_SCORE_TOTAL, elapsed * MAX_SCORE_RATE)) return;
+        if (distance > Math.min(MAX_DIST_TOTAL, elapsed * MAX_DIST_RATE)) return;
         if (msg.finished) {
-          if (!player.finished) player.finished = true;
-          if (msg.finishTime != null) player.finishTime = Math.max(0, Number(msg.finishTime) || 0);
-        } else if (!msg.finished && state.lobby.status === 'lobby') {
-          player.finished = false;
-        }
-      } else if (msg.t === 'final') {
-        player.score = Math.max(0, Number(msg.score) || 0);
-      } else if (msg.t === 'finish') {
-        if (state.match && state.match.settings.mode === 'race' && !state.match.ended) {
+          if (m.settings.mode !== 'race' || player.finished) return;
+          if (finishTime === null || finishTime <= 0) return;
+          if (distance < m.settings.distance - 1) return;
+          if (finishTime < m.settings.distance / MAX_DIST_RATE - 0.5) return;
+          const raceTime = (performance.now() - m.startPerf) / 1000;
+          if (finishTime > raceTime + 1.5) return;
           player.finished = true;
-          player.finishTime = Math.max(0, Number(msg.time) || 0);
-          hostDeclareRaceWinner(playerId, player.finishTime);
+          player.finishTime = finishTime;
         }
+        player.score = score;
+        player.distance = distance;
+      } else if (msg.t === 'final') {
+        const m = state.match;
+        if (!m || !m.ended || m.settings.mode !== 'stunt') return;
+        const score = finiteNum(msg.score);
+        if (score === null || score < 0 || score > MAX_SCORE_TOTAL) return;
+        if (score < player.score - 0.5) return;
+        const elapsed = Math.max(0.5, (performance.now() - m.startPerf) / 1000) + 2;
+        if (score > Math.min(MAX_SCORE_TOTAL, elapsed * MAX_SCORE_RATE)) return;
+        player.score = score;
+      } else if (msg.t === 'finish') {
+        const m = state.match;
+        if (!m || !m.active || m.ended || m.settings.mode !== 'race') return;
+        const time = finiteNum(msg.time);
+        if (time === null || time <= 0) return;
+        if (player.distance < m.settings.distance - 1) return;
+        if (time < m.settings.distance / MAX_DIST_RATE - 0.5) return;
+        const raceTime = (performance.now() - m.startPerf) / 1000;
+        if (time > raceTime + 1.5) return;
+        if (player.finished && player.finishTime != null && Math.abs(player.finishTime - time) > 0.5) return;
+        player.finished = true;
+        player.finishTime = time;
+        hostDeclareRaceWinner(playerId, time);
       } else if (msg.t === 'leave') {
         removeGuest(playerId);
       }
@@ -370,7 +457,7 @@
   function guestJoin() {
     if (!window.Peer) { showHomeMsg('Multiplayer library is not loaded.', true); return; }
     const code = normalizeCode($('mpCodeIn') ? $('mpCodeIn').value : '');
-    if (code.length < 4) { showHomeMsg('Enter a lobby code.', true); return; }
+    if (code.length !== 6) { showHomeMsg('Enter the 6-character lobby code.', true); return; }
     $('mpCodeIn').value = code;
     state.myName = readName();
     if (state.peer) { closePeer(); resetSession(); }
@@ -382,13 +469,13 @@
     state.lastError = '';
     state.lobby = defaultLobby();
     state.lobby.settings = defaultSettings();
-    const peer = new Peer(PEER_OPTS);
+    const peer = new Peer(peerOptions());
     state.peer = peer;
     let opened = false;
     const timeout = setTimeout(() => {
       if (state.peer !== peer || opened) return;
       setBusy('mpJoin', false);
-      showHomeMsg('Lobby not found. Check the code and try again.', true);
+      showHomeMsg('Could not find the lobby. Check the 6-character code and your connection.', true);
       closePeer();
       state.lobby = defaultLobby();
       showHome();
@@ -421,7 +508,7 @@
         setBusy('mpJoin', false);
         if (state.role !== 'guest' || state.hostConn !== conn) return;
         if (!opened) {
-          showHomeMsg('Could not connect to the lobby.', true);
+          showHomeMsg('Could not connect to the lobby. Check your connection and try again.', true);
           closePeer();
           state.lobby = defaultLobby();
           showHome();
@@ -432,9 +519,9 @@
       if (state.peer !== peer) return;
       clearTimeout(timeout);
       setBusy('mpJoin', false);
-      if (err && err.type === 'peer-unavailable') showHomeMsg('Lobby not found. Check the code and try again.', true);
+      if (err && err.type === 'peer-unavailable') showHomeMsg('Lobby not found. Check the 6-character code and try again.', true);
       else if (err && err.type === 'disconnected') return;
-      else showHomeMsg('Connection error: ' + (err && err.type ? err.type : 'network error'), true);
+      else showHomeMsg(peerErrorText(err, 'Could not join the lobby.'), true);
       if (state.role === 'guest') {
         closePeer();
         state.lobby = defaultLobby();
@@ -465,7 +552,7 @@
     try { if (state.hostConn.open) state.hostConn.send(msg); } catch (e) {}
   }
   function handleGuestMessage(msg) {
-    if (!msg || typeof msg !== 'object') return;
+    if (!isPlainMsg(msg, MAX_HOST_MSG_BYTES)) return;
     if (msg.t === 'lobby') {
       if (!msg.lobby) return;
       state.lobby = msg.lobby;
@@ -485,7 +572,7 @@
       state.countdownTimers.push(to);
     } else if (msg.t === 'tick') {
       if (state.role !== 'guest' || !state.lobby || !state.match) return;
-      if (Array.isArray(msg.players)) state.lobby.players = msg.players;
+      if (Array.isArray(msg.players)) state.lobby.players = msg.players.slice(0, MAX_PLAYERS);
       if (msg.status) state.lobby.status = msg.status;
       renderMatchHud();
     } else if (msg.t === 'finish') {
@@ -515,10 +602,15 @@
   }
 
   /* ---------- Settings / lobby UI ---------- */
+  function isXmasSeason() {
+    const d = new Date();
+    return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+  }
   function populateStages() {
     const sel = $('mpStage');
     if (!sel) return;
-    const stages = (hook && hook.stages && hook.stages.length) ? hook.stages : STAGE_FALLBACK.map(x => ({ id: x[0], name: x[1] }));
+    const all = (hook && hook.stages && hook.stages.length) ? hook.stages : STAGE_FALLBACK.map(x => ({ id: x[0], name: x[1] }));
+    const stages = all.filter(s => s.id !== 'xmas' || isXmasSeason());
     if (sel.options.length === stages.length) return;
     sel.innerHTML = '';
     for (const s of stages) {
@@ -561,7 +653,7 @@
     syncSettingsUI();
     const host = isHost();
     const status = state.lobby.status || 'lobby';
-    if ($('mpCodeShow')) $('mpCodeShow').textContent = state.code || '-----';
+    if ($('mpCodeShow')) $('mpCodeShow').textContent = state.code || '------';
     if ($('mpRoleHint')) {
       $('mpRoleHint').textContent = host
         ? 'Share this code with your friend. They can join from any device.'
