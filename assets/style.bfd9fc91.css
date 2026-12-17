@@ -299,7 +299,7 @@ body.dashspd #hSpeed{display:none}
 #hDash[data-kind="s51"] .dwrap{width:226px}
 #hDash[data-kind="yx"] .dwrap{width:190px}
 #hDash[data-kind="sleigh"] .dwrap{width:200px}
-#hDash[data-kind="vexa"] .dwrap{width:196px}
+#hDash[data-kind="vexa"] .dwrap{width:132px}
 #hDash[data-kind="varg"] .dwrap{width:128px}
 #hDash .dsvg{width:100%;height:auto;overflow:visible;display:block}
 #hDash .dbtn{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:center}
@@ -325,7 +325,7 @@ body.touchmode.hasdash.dash-varg #hFeed{top:calc(max(14px,env(safe-area-inset-to
 .touchmode #hDash[data-kind="s51"] .dwrap{width:180px}
 .touchmode #hDash[data-kind="yx"] .dwrap{width:132px}
 .touchmode #hDash[data-kind="sleigh"] .dwrap{width:150px}
-.touchmode #hDash[data-kind="vexa"] .dwrap{width:160px}
+.touchmode #hDash[data-kind="vexa"] .dwrap{width:108px}
 .touchmode #hDash[data-kind="varg"] .dwrap{width:96px}
 @media (prefers-reduced-motion:reduce){#hDash .dbtn.press,#hDash.flash .dsvg,#hDash.nudge .dwrap{animation:none}}
 #hGauge{top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:clamp(84px,17vh,150px);height:clamp(54px,10vh,88px)}

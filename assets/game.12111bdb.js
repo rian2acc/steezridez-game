@@ -32,10 +32,6 @@ function Kt(t,s,a,i,l){const n=t.b,r=a-t.shockSag,h=s-t.forkSag,c=Math.asin(o((t
   </defs>
   <path d="M14 24 Q14 14 25 12 L60 11 H178 Q198 11 202 32 V78 Q202 94 184 96 L44 100 Q22 100 20 82 Z" fill="url(#suBody)" stroke="#000" stroke-width="1"/>
   <path d="M30 13.4 H178 Q193 14 197 30" fill="none" stroke="#6A717A" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
-  <rect x="2" y="30" width="18" height="52" rx="5" fill="#101215" stroke="#2C3036" stroke-width="1"/>
-  <circle cx="11" cy="40" r="3" fill="#262A30"/><circle cx="11" cy="72" r="3" fill="#262A30"/>
-  <circle cx="11" cy="45" r="1.1" fill="#0A0B0D"/><circle cx="11" cy="77" r="1.1" fill="#0A0B0D"/>
-  <path d="M202 46 H207 Q210 46 210 52 V62 Q210 68 207 68 H202 Z" fill="#16191D" stroke="#000" stroke-width=".6"/>
   <rect x="42" y="20" width="140" height="66" rx="10" fill="#05080A" stroke="#2A3038" stroke-width="1.4"/>
   <rect x="46" y="24" width="132" height="58" rx="6" fill="url(#suLcd)"/>
   <path d="M46 31 Q46 24 53 24 H112 L84 82 H52 Q46 82 46 76 Z" fill="#FFFFFF" fill-opacity=".045"/>
@@ -43,10 +39,6 @@ function Kt(t,s,a,i,l){const n=t.b,r=a-t.shockSag,h=s-t.forkSag,c=Math.asin(o((t
     <text x="54" y="34.4" font-size="4.6" font-weight="700" letter-spacing="1.1" fill="#7E93A4">LIGHT BEE X</text>
     <rect x="54" y="38" width="46" height="11" rx="3" fill="#0F2A3B" stroke="#FF5A3C" stroke-opacity=".7" stroke-width=".7"/>
     <text x="77" y="45.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#FF7A5E" class="mode">SPORT</text>
-    <g transform="translate(155 24)" fill="none" stroke="#8FA4B5" stroke-width=".8">
-      <rect x="0" y="4" width="17" height="8" rx="2"/><rect x="17" y="6.4" width="1.8" height="3.2" rx=".6" fill="#8FA4B5" stroke="none"/>
-      <rect x="2" y="6" width="3" height="4" rx=".5" fill="#43D27A" stroke="none"/><rect x="6" y="6" width="3" height="4" rx=".5" fill="#43D27A" stroke="none"/><rect x="10" y="6" width="3" height="4" rx=".5" fill="#43D27A" stroke="none"/>
-    </g>
     <text x="148" y="68" text-anchor="end" font-size="27" font-weight="800" fill="#F1F8FD" class="spd">0</text>
     <text x="151" y="68" font-size="6.2" font-weight="700" fill="#FF7A5E" class="unit">mph</text>
   </g>
@@ -56,7 +48,6 @@ function Kt(t,s,a,i,l){const n=t.b,r=a-t.shockSag,h=s-t.forkSag,c=Math.asin(o((t
     <rect x="120" y="88.5" width="30" height="12" rx="6" fill="url(#suBtn)" stroke="#6E0F08" stroke-width=".9"/>
     <circle cx="135" cy="94.5" r="2.4" fill="#FFE1DA" fill-opacity=".85"/>
   </g>
-  ${Hi.lamps(50,106,.82)}
 </svg>`,
 ub:()=>`<svg viewBox="0 0 240 114" class="dsvg" aria-hidden="true">
   <defs>
@@ -66,26 +57,18 @@ ub:()=>`<svg viewBox="0 0 240 114" class="dsvg" aria-hidden="true">
   </defs>
   <path d="M22 18 Q22 6 38 6 H214 Q230 6 230 22 V80 Q230 96 214 96 H40 Q22 96 22 80 Z" fill="url(#ubBody)" stroke="#000" stroke-width="1"/>
   <path d="M42 7.6 H212 Q225 8 227.6 24" fill="none" stroke="#70777F" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
-  <rect x="228" y="46" width="11" height="18" rx="3" fill="#2FA867" stroke="#0B3A21" stroke-width="1"/>
-  <path d="M231 50 V60 M234.5 50 V60" stroke="#0B3A21" stroke-opacity=".6" stroke-width=".8"/>
   <g class="dbtn" data-act="cycle"><rect x="27" y="27" width="20" height="18" rx="5" fill="url(#ubBtn)" stroke="#4A515A" stroke-width=".9"/><text x="37" y="40" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="8" font-weight="800" fill="#F2C46A">M</text></g>
-  <g class="dbtn" data-act="up"><rect x="27" y="51" width="20" height="18" rx="5" fill="url(#ubBtn)" stroke="#4A515A" stroke-width=".9"/><path d="M32 62 L37 56.5 L42 62" fill="none" stroke="#C9D2DA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
   <rect x="56" y="18" width="144" height="60" rx="6" fill="#0A0906" stroke="#4A3413" stroke-width="1.6"/>
   <rect x="59" y="21" width="138" height="54" rx="4" fill="url(#ubLcd)"/>
   <path d="M59 27 Q59 21 65 21 H126 L100 75 H65 Q59 75 59 69 Z" fill="#FFFFFF" fill-opacity=".13"/>
   <g font-family="ui-monospace,Menlo,Consolas,monospace" fill="#2A1602">
     <text x="65" y="31.6" font-size="6.8" font-weight="800" fill="#3A1F00" class="mode">SPORT</text>
-    <g transform="translate(169 22)" fill="none" stroke="#2A1602" stroke-width=".9">
-      <rect x="0" y="3" width="18" height="9" rx="2"/><rect x="18" y="5.4" width="2" height="4.2" rx=".7" fill="#2A1602" stroke="none"/>
-      <rect x="2" y="5" width="3.6" height="5" rx=".6" fill="#2A1602" stroke="none"/><rect x="6.8" y="5" width="3.6" height="5" rx=".6" fill="#2A1602" stroke="none"/><rect x="11.6" y="5" width="3.6" height="5" rx=".6" fill="#2A1602" stroke="none"/>
-    </g>
     <text x="174" y="60" text-anchor="end" font-size="30" font-weight="800" fill="#241200" class="spd">0</text>
     <text x="177" y="60" font-size="6.4" font-weight="800" fill="#3A1F00" class="unit">mph</text>
   </g>
   ${Hi.pwr(65,64,.68,32,true)}
   ${Hi.pips(126,68.5,7,2.1,3)}
   <text x="128" y="90" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="5.6" font-weight="800" letter-spacing="2.2" fill="#C9CED3">SURRON</text>
-  ${Hi.lamps(34,102,.82)}
 </svg>`,
 tal:()=>Hi.talaria("#63F0A5","#1E7A50","VIPER","X3","#0C2819","#04120B","#2B332D","#141A16"),
 vr4:()=>Hi.talaria("#5BC8FF","#1E5A82","STING R","MX4","#0A2233","#030D15","#28323B","#12181D"),flash:()=>`<svg viewBox="0 0 200 110" class="dsvg" aria-hidden="true">
@@ -96,11 +79,7 @@ vr4:()=>Hi.talaria("#5BC8FF","#1E5A82","STING R","MX4","#0A2233","#030D15","#283
   </defs>
   <rect x="20" y="8" width="174" height="84" rx="14" fill="url(#flBody)" stroke="#000" stroke-width="1"/>
   <path d="M36 10 H178 Q189 10 191.5 23" fill="none" stroke="#5E6C7A" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round"/>
-  <g font-family="Archivo,Arial,sans-serif" font-size="9" font-weight="800">
-    <g class="dbtn" data-act="down"><rect x="25.5" y="20" width="15" height="15" rx="4" fill="url(#flBtn)" stroke="#3D4753" stroke-width=".8"/><text x="33" y="31" text-anchor="middle" fill="#DCE9F4">−</text></g>
-    <g class="dbtn" data-act="cycle"><rect x="25.5" y="40" width="15" height="16" rx="4" fill="url(#flBtn)" stroke="#3D4753" stroke-width=".8"/><text x="33" y="51.4" text-anchor="middle" fill="#4FD3FF">M</text></g>
-    <g class="dbtn" data-act="up"><rect x="25.5" y="61" width="15" height="15" rx="4" fill="url(#flBtn)" stroke="#3D4753" stroke-width=".8"/><text x="33" y="72" text-anchor="middle" fill="#DCE9F4">+</text></g>
-  </g>
+  <g class="dbtn" data-act="cycle"><rect x="25.5" y="40" width="15" height="16" rx="4" fill="url(#flBtn)" stroke="#3D4753" stroke-width=".8"/><text x="33" y="51.4" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="9" font-weight="800" fill="#4FD3FF">M</text></g>
   <rect x="46" y="15" width="142" height="70" rx="7" fill="#020608" stroke="#27506B" stroke-width="1.4"/>
   <rect x="49" y="18" width="136" height="64" rx="4" fill="url(#flLcd)"/>
   <path d="M49 25 Q49 18 56 18 H118 L88 82 H56 Q49 82 49 75 Z" fill="#FFFFFF" fill-opacity=".05"/>
@@ -108,27 +87,17 @@ vr4:()=>Hi.talaria("#5BC8FF","#1E5A82","STING R","MX4","#0A2233","#030D15","#283
     <text x="55" y="27.6" font-size="6.2" font-weight="800" letter-spacing="1.2" fill="#4FD3FF">NEXVEY</text>
     <text x="179" y="27.6" text-anchor="end" font-size="6.2" font-weight="800" letter-spacing="1.2" fill="#EAF6FF">FLASH</text>
     <text x="55" y="40.4" font-size="6.8" font-weight="800" fill="#4FD3FF" class="mode">MODE 3</text>
-    <g transform="translate(165 31.5)" fill="none" stroke="#8FB6CE" stroke-width=".8">
-      <rect x="0" y="0" width="16" height="7.6" rx="2"/><rect x="16" y="2.2" width="1.8" height="3.2" rx=".6" fill="#8FB6CE" stroke="none"/>
-      <rect x="1.8" y="1.8" width="3" height="4" rx=".5" fill="#4FD3FF" stroke="none"/><rect x="5.7" y="1.8" width="3" height="4" rx=".5" fill="#4FD3FF" stroke="none"/><rect x="9.6" y="1.8" width="3" height="4" rx=".5" fill="#4FD3FF" stroke="none"/>
-    </g>
     <text x="166" y="66" text-anchor="end" font-size="31" font-weight="800" fill="#F4FAFF" class="spd">0</text>
     <text x="169.5" y="66" font-size="6.2" font-weight="700" fill="#4FD3FF" class="unit">mph</text>
-    <text x="55" y="79.4" font-size="4.4" font-weight="700" letter-spacing=".6" fill="#5B7A92">ODO 00412.8</text>
   </g>
   ${Hi.pwr(55,64,.64,30,false)}
   ${Hi.pips(160,78.6,7,2.1,3)}
-  ${Hi.lamps(48,98,.84)}
 </svg>`,
 swf:()=>`<svg viewBox="0 0 210 124" class="dsvg" aria-hidden="true">
   <defs>
     <linearGradient id="swBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20242A"/><stop offset=".25" stop-color="#101317"/><stop offset="1" stop-color="#07080A"/></linearGradient>
     <linearGradient id="swScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101E2B"/><stop offset=".55" stop-color="#0A141F"/><stop offset="1" stop-color="#050A11"/></linearGradient>
   </defs>
-  <rect x="50" y="90" width="32" height="18" rx="5" fill="#1B1E22" stroke="#383D44" stroke-width="1"/>
-  <rect x="128" y="90" width="32" height="18" rx="5" fill="#1B1E22" stroke="#383D44" stroke-width="1"/>
-  <circle cx="66" cy="102" r="3.4" fill="#0B0D0F" stroke="#383D44" stroke-width=".8"/>
-  <circle cx="144" cy="102" r="3.4" fill="#0B0D0F" stroke="#383D44" stroke-width=".8"/>
   <rect x="8" y="6" width="194" height="88" rx="15" fill="url(#swBody)" stroke="#2E343B" stroke-width="1.2"/>
   <path d="M24 7.8 H186 Q197 8 199 22" fill="none" stroke="#6A7582" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"/>
   <rect x="14" y="12" width="182" height="76" rx="8" fill="url(#swScr)" stroke="#24303C" stroke-width="1"/>
@@ -139,18 +108,10 @@ swf:()=>`<svg viewBox="0 0 210 124" class="dsvg" aria-hidden="true">
     <text x="188" y="25" text-anchor="end" font-size="6.2" font-weight="800" letter-spacing=".9" fill="#8FA3B5">E RIDE PRO</text>
     <text x="118" y="62" text-anchor="end" font-size="32" font-weight="900" fill="#F4FAFF" class="spd">0</text>
     <text x="122" y="62" font-size="6.8" font-weight="700" fill="#8FA3B5" class="unit">mph</text>
-    <g transform="translate(158 34)" fill="none" stroke="#9FB4C6" stroke-width=".9">
-      <rect x="0" y="0" width="19" height="8.4" rx="2"/><rect x="19" y="2.4" width="2" height="3.6" rx=".7" fill="#9FB4C6" stroke="none"/>
-      <rect x="2" y="2" width="4" height="4.4" rx=".6" fill="#2EE6A6" stroke="none"/><rect x="7" y="2" width="4" height="4.4" rx=".6" fill="#2EE6A6" stroke="none"/><rect x="12" y="2" width="4" height="4.4" rx=".6" fill="#2EE6A6" stroke="none"/>
-    </g>
-    <text x="188" y="52" text-anchor="end" font-size="6.4" font-weight="800" fill="#E6F2FA">BAT 87%</text>
-    <text x="188" y="61" text-anchor="end" font-size="4.8" font-weight="600" fill="#7E93A6">TEMP 32°C</text>
-    <text x="188" y="70" text-anchor="end" font-size="4.8" font-weight="600" fill="#7E93A6">TRIP 004.2</text>
-    <text x="21" y="83" font-size="4.4" font-weight="700" letter-spacing=".8" fill="#5F7386">SS 3.0 · E7022</text>
   </g>
   ${Hi.pwr(21,68.5,.74,46,false)}
   ${Hi.pips(106,71.5,7,2.2,3)}
-  ${Hi.lamps(57,111,.84)}
+  <g class="dbtn" data-act="cycle"><rect x="164" y="32" width="26" height="14" rx="5" fill="#1B222B" stroke="#33414F" stroke-width=".8"/><text x="177" y="42.4" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="6.4" font-weight="800" fill="#2EE6A6">M</text></g>
 </svg>`,
 thr:()=>`<svg viewBox="0 0 196 124" class="dsvg" aria-hidden="true">
   <defs>
@@ -160,11 +121,6 @@ thr:()=>`<svg viewBox="0 0 196 124" class="dsvg" aria-hidden="true">
     <radialGradient id="thChrome" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F7F9FB"/><stop offset=".5" stop-color="#B9C0C7"/><stop offset="1" stop-color="#6E767E"/></radialGradient>
   </defs>
   <rect x="142" y="44" width="48" height="30" rx="9" fill="url(#thGrip)" stroke="#000" stroke-width=".8"/>
-  <g stroke="#3A414A" stroke-width=".7" opacity=".8">
-    <path d="M150 47 V71 M155 47 V71 M160 47 V71 M165 47 V71 M170 47 V71 M175 47 V71 M180 47 V71"/>
-    <path d="M147 52 H184 M147 58 H184 M147 64 H184"/>
-  </g>
-  <ellipse cx="188" cy="59" rx="5" ry="13" fill="#1B1E22" stroke="#000" stroke-width=".8"/>
   <path d="M14 20 Q14 8 26 8 H136 Q148 8 148 20 V88 Q148 100 136 100 H26 Q14 100 14 88 Z" fill="url(#thBody)" stroke="#000" stroke-width="1"/>
   <path d="M28 9.8 H134 Q143 10 145 22" fill="none" stroke="#6B737D" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round"/>
   <rect x="26" y="14" width="106" height="68" rx="5" fill="#07090B" stroke="#1D2C3C" stroke-width="1.4"/>
@@ -172,33 +128,19 @@ thr:()=>`<svg viewBox="0 0 196 124" class="dsvg" aria-hidden="true">
   <path d="M28 22 Q28 16 34 16 H92 L66 80 H34 Q28 80 28 74 Z" fill="#FFFFFF" fill-opacity=".22"/>
   <g font-family="ui-monospace,Menlo,Consolas,monospace" fill="#12253F">
     <text x="34" y="26" font-size="4.4" font-weight="800" letter-spacing=".9" fill="#35557D">TUTTIO</text>
-    <g transform="translate(108 19.5)" fill="none" stroke="#35557D" stroke-width=".75">
-      <rect x="0" y="0" width="15" height="7" rx="1.8"/><rect x="15" y="2" width="1.7" height="3" rx=".5" fill="#35557D" stroke="none"/>
-      <rect x="1.7" y="1.7" width="2.8" height="3.6" rx=".5" fill="#2E6FB5" stroke="none"/><rect x="5.4" y="1.7" width="2.8" height="3.6" rx=".5" fill="#2E6FB5" stroke="none"/><rect x="9.1" y="1.7" width="2.8" height="3.6" rx=".5" fill="#9FBCDA" stroke="none"/>
-    </g>
     <text x="63" y="26.2" font-size="5.4" font-weight="800" fill="#1C4E8C" class="mode">MODE 3</text>
     <text x="106" y="54" text-anchor="end" font-size="24" font-weight="800" fill="#0F2138" class="spd">0.0</text>
     <text x="109" y="54" font-size="6" font-weight="800" fill="#2B4C74" class="unit">mph</text>
-    <text x="34" y="78" font-size="4.2" font-weight="700" letter-spacing=".5" fill="#2B4C74">TRIP 004.2 km</text>
   </g>
   ${Hi.pwr(34,62,.62,28,true)}
   ${Hi.pips(96,65.4,7,2.1,3)}
   <g class="dbtn" data-act="cycle"><rect x="108" y="84.5" width="24" height="12" rx="3.5" fill="#1E2227" stroke="#3F4852" stroke-width=".9"/><text x="120" y="93.5" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="7" font-weight="800" fill="#E6F0FA">M</text></g>
-  <g>
-    <circle cx="46" cy="103" r="9" fill="url(#thChrome)" stroke="#6E767E" stroke-width=".8"/>
-    <circle cx="46" cy="103" r="6.2" fill="#16181B" stroke="#0A0B0D" stroke-width=".7"/>
-    <rect x="44.6" y="98.6" width="2.8" height="7.4" rx="1" fill="#050607"/>
-    <path d="M46 110 L51 117" stroke="#C3C9CF" stroke-width="2.2" stroke-linecap="round"/>
-    <circle cx="54" cy="119.4" r="3.2" fill="#17191D" stroke="#52585F" stroke-width=".8"/>
-  </g>
-  ${Hi.lamps(68,103,.8)}
 </svg>`,rtr:()=>`<svg viewBox="0 0 236 80" class="dsvg" aria-hidden="true">
   <defs>
     <linearGradient id="rtBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E33"/><stop offset=".3" stop-color="#14171A"/><stop offset="1" stop-color="#08090B"/></linearGradient>
     <linearGradient id="rtLcd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2CFB8"/><stop offset=".55" stop-color="#9EAE93"/><stop offset="1" stop-color="#7F8F76"/></linearGradient>
     <linearGradient id="rtBtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4047"/><stop offset="1" stop-color="#15181B"/></linearGradient>
   </defs>
-  <rect x="2" y="25" width="14" height="11" rx="4" fill="#0C0D0F"/>
   <rect x="10" y="8" width="202" height="52" rx="26" fill="url(#rtBody)" stroke="#000" stroke-width="1"/>
   <path d="M34 9.8 H188 Q203 10 206 24" fill="none" stroke="#6E7780" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round"/>
   <rect x="24" y="13" width="150" height="42" rx="6" fill="#06080A" stroke="#2A3036" stroke-width="1.4"/>
@@ -206,25 +148,15 @@ thr:()=>`<svg viewBox="0 0 196 124" class="dsvg" aria-hidden="true">
   <path d="M26 21 Q26 15 32 15 H96 L68 53 H32 Q26 53 26 47 Z" fill="#FFFFFF" fill-opacity=".16"/>
   <g font-family="ui-monospace,Menlo,Consolas,monospace" fill="#14230E">
     <text x="34" y="25.4" font-size="6.4" font-weight="800" fill="#1C3A12" class="mode">SPORT</text>
-    <g transform="translate(150 18)" fill="none" stroke="#1C3A12" stroke-width=".8">
-      <rect x="0" y="0" width="15" height="7" rx="1.8"/><rect x="15" y="2" width="1.7" height="3" rx=".5" fill="#1C3A12" stroke="none"/>
-      <rect x="1.7" y="1.7" width="3.8" height="3.6" rx=".5" fill="#1C3A12" stroke="none"/><rect x="7" y="1.7" width="3.8" height="3.6" rx=".5" fill="#1C3A12" stroke="none"/>
-    </g>
     <text x="130" y="42" text-anchor="end" font-size="25" font-weight="800" fill="#10200B" class="spd">0</text>
     <text x="133" y="42" font-size="6.2" font-weight="700" fill="#1C3A12" class="unit">mph</text>
   </g>
   ${Hi.pips(59,23.4,6.2,1.9,2)}
   ${Hi.pwr(34,36,.66,34,true)}
   <g class="dbtn" data-act="cycle"><circle cx="184" cy="34" r="8.6" fill="url(#rtBtn)" stroke="#4C545D" stroke-width=".9"/><text x="184" y="36.9" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="7.2" font-weight="800" fill="#CBD6C2">M</text></g>
-  <g class="dbtn" data-act="up"><circle cx="203" cy="34" r="8.6" fill="url(#rtBtn)" stroke="#4C545D" stroke-width=".9"/><path d="M199 36 L203 31.4 L207 36" fill="none" stroke="#CBD6C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-  ${Hi.lamps(78,66,.84)}
 </svg>`,zoma:()=>Hi.g518({id:"zo",b0:"#3A2318",accent:"#FF8A1E",ring:"#F5E04B"}),
 rogue:()=>Hi.g518({id:"ro",b0:"#3A3218",accent:"#FFD23F",ring:"#FFE35A"}),
 mqi:()=>{
-  let segs="";
-  for(let i=1;i<30;i++)segs+='<rect x="'+(24+i*7-1).toFixed(1)+'" y="95" width="2.1" height="7" fill="#05090D"/>';
-  let bars="";
-  for(let i=0;i<6;i++)bars+='<rect x="'+(24+i*6.4)+'" y="37" width="4.6" height="8" rx="1" fill="#43E08A" opacity="'+(i<5?"1":".3")+'"/>';
   return `<svg viewBox="0 0 260 140" class="dsvg" aria-hidden="true">
   <defs>
     <linearGradient id="mqBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3138"/><stop offset=".16" stop-color="#171B20"/><stop offset="1" stop-color="#080A0D"/></linearGradient>
@@ -238,29 +170,17 @@ mqi:()=>{
   <g font-family="Archivo,Arial,sans-serif">
     <text x="24" y="29.6" font-size="10.5" font-weight="900" letter-spacing=".6" fill="#EAF4FB">VEXA</text>
     <text x="62.5" y="29.4" font-size="6.2" font-weight="700" letter-spacing=".4" fill="#8FB2C9">MQi 200</text>
-    <text x="236" y="28.6" text-anchor="end" font-size="4.8" font-weight="700" letter-spacing=".4" fill="#8FA8BA">BAT 74V · 32°C</text>
-    ${bars}
-    <text x="64" y="44.6" font-size="6.4" font-weight="800" fill="#43E08A">100%</text>
-    <text x="24" y="63" font-size="12.5" font-weight="900" fill="#43E08A">89%</text>
-    <text x="60" y="62.6" font-size="4" font-weight="700" letter-spacing=".6" fill="#6E8A9C">SOC</text>
     <text x="24" y="80" font-size="10" font-weight="800" fill="#EAF4FB" class="mqi-range">148 km</text>
     <text x="24" y="91" font-size="4" font-weight="700" letter-spacing=".7" fill="#6E8A9C">RANGE</text>
-    <text x="124" y="35" text-anchor="middle" font-size="4.6" font-weight="800" letter-spacing=".9" fill="#FFB347">MODE</text>
     <rect x="100" y="39" width="48" height="16" rx="4" fill="#FFFFFF" fill-opacity=".07" stroke="#3FE7FF" stroke-width=".9" class="mq-s"/>
     <text x="124" y="50" text-anchor="middle" font-size="7.4" font-weight="800" fill="#3FE7FF" class="mode">CITY</text>
-    <text x="101" y="66" font-size="3.8" font-weight="700" letter-spacing=".5" fill="#6E8A9C">ODO</text>
-    <text x="101" y="76" font-size="6.6" font-weight="800" fill="#EAF4FB">02018 km</text>
     <text x="236" y="66" text-anchor="end" font-size="38" font-weight="800" class="spd mq-speed" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#FF5A36">0</text>
     <text x="238" y="83" text-anchor="end" font-size="7" font-weight="800" fill="#3FE7FF" class="unit mq-f">km/h</text>
   </g>
   ${Hi.pwr(100,82,.72,32,false)}
   <rect x="24" y="95" width="212" height="7" rx="3.5" fill="#141E27"/>
   <rect x="24" y="95" width="0" height="7" rx="3.5" fill="#3FE7FF" class="gfill mq-f" data-w="212" data-max-mph="125" data-max-kmh="200"/>
-  ${segs}
-  <text x="24" y="119.6" font-size="4" font-weight="700" letter-spacing=".9" fill="#5C7285">HALO OS</text>
-  <text x="236" y="119.6" text-anchor="end" font-size="4" font-weight="700" letter-spacing=".6" fill="#5C7285">TFT 6.2″</text>
   <g class="dbtn" data-act="cycle"><rect x="106" y="112" width="48" height="10.5" rx="5.2" fill="url(#mqBtn)" stroke="#33404D" stroke-width=".8"/><text x="130" y="119.2" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="4.6" font-weight="800" letter-spacing=".8" fill="#C9D7E3">MODE</text></g>
-  ${Hi.lamps(82,128,.84)}
 </svg>`
 },s51:()=>{
   const px=(cx,cy,r,d)=>{const a=d*Math.PI/180;return [+(cx+Math.sin(a)*r).toFixed(2),+(cy-Math.cos(a)*r).toFixed(2)];};
@@ -289,7 +209,6 @@ mqi:()=>{
     <radialGradient id="s51Hub" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".55" stop-color="#B6BDC4"/><stop offset="1" stop-color="#6C737B"/></radialGradient>
   </defs>
   <rect x="112" y="10" width="60" height="112" rx="12" fill="url(#s51Panel)" stroke="#3A3F46" stroke-width="1.1"/>
-  <circle cx="130" cy="104" r="2" fill="#2E3338" stroke="#444A52" stroke-width=".6"/><circle cx="154" cy="104" r="2" fill="#2E3338" stroke="#444A52" stroke-width=".6"/>
   <text x="142" y="29" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="6" font-weight="800" letter-spacing=".6" fill="#FFD27A" class="mode">S 51</text>
   <rect x="129" y="38" width="26" height="22" rx="4.5" fill="#060708" stroke="#4A5058" stroke-width=".9"/>
   <text x="142" y="54.6" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="13" font-weight="800" fill="#F4EEDC" class="gear">G1</text>
@@ -305,8 +224,6 @@ mqi:()=>{
   <rect x="44" y="75" width="40" height="13" rx="2.5" fill="#050607" stroke="#3B4047" stroke-width=".8"/>
   <text x="61" y="84.2" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="800" fill="#F4F1E4" class="spd">0</text>
   <text x="82.6" y="83.2" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="3.7" font-weight="800" fill="#E6B84F" class="unit">km/h</text>
-  <rect x="49" y="90.5" width="30" height="8.5" rx="2" fill="#07090A" stroke="#33383E" stroke-width=".7"/>
-  <text x="64" y="97" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="5.2" font-weight="700" fill="#D8D4C4">004128</text>
   <text x="64" y="106.4" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="5" font-weight="800" letter-spacing="1.6" fill="#D8D4C8">SIMSON</text>
   <circle cx="64" cy="66" r="4.6" fill="url(#s51Hub)" stroke="#4E545B" stroke-width=".7"/><circle cx="64" cy="66" r="1.7" fill="#15171A"/>
   ${face(220,66)}
@@ -318,18 +235,15 @@ mqi:()=>{
     <path d="M220 66 L221.3 73 L220 76 L218.7 73 Z" fill="#5C6068"/>
   </g>
   <text x="220" y="98" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="4.4" font-weight="700" letter-spacing=".5" fill="#9AA0A8">RPM ×1000</text>
-  <text x="220" y="106.4" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="4.8" font-weight="800" letter-spacing="1.5" fill="#D8D4C8">SIMSON</text>
   <circle cx="220" cy="66" r="4.6" fill="url(#s51Hub)" stroke="#4E545B" stroke-width=".7"/><circle cx="220" cy="66" r="1.7" fill="#15171A"/>
-  ${Hi.lamps(99,132,.9)}
 </svg>`
 },
-yx:()=>`<svg viewBox="0 0 204 148" class="dsvg" aria-hidden="true">
+yx:()=>`<svg viewBox="0 0 204 104" class="dsvg" aria-hidden="true">
   <defs>
     <linearGradient id="yxBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A6068"/><stop offset=".22" stop-color="#3A3F45"/><stop offset=".75" stop-color="#262A2F"/><stop offset="1" stop-color="#191C1F"/></linearGradient>
     <linearGradient id="yxLcd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6ECE2"/><stop offset=".55" stop-color="#CDD6C8"/><stop offset="1" stop-color="#B4C0B1"/></linearGradient>
-    <linearGradient id="yxBtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C4147"/><stop offset="1" stop-color="#1D2024"/></linearGradient>
   </defs>
-  <path d="M26 6 H178 L196 20 V118 L182 134 H22 L8 120 V20 Z" fill="url(#yxBody)" stroke="#000" stroke-width="1.2"/>
+  <path d="M26 6 H178 L196 20 V82 L182 96 H22 L8 82 V20 Z" fill="url(#yxBody)" stroke="#000" stroke-width="1.2"/>
   <path d="M28 8.4 H176 L192 21" fill="none" stroke="#8F98A2" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"/>
   <g class="shiftlamp" data-shift="1"><rect x="148" y="8.6" width="34" height="6.6" rx="3.3" fill="#1B1E22" stroke="#4A4E54" stroke-width=".7"/><text x="165" y="13.6" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="3.4" font-weight="800" letter-spacing=".4" fill="#7A8088">SHIFT</text></g>
   <rect x="20" y="17" width="164" height="64" rx="4" fill="#0A0C0D" stroke="#1A1E21" stroke-width="1.2"/>
@@ -340,24 +254,14 @@ yx:()=>`<svg viewBox="0 0 204 148" class="dsvg" aria-hidden="true">
     <rect x="26" y="27" width="152" height="6.4" rx="1.5" fill="#8E9C93" fill-opacity=".55" stroke="#5E6C66" stroke-width=".5"/>
     <rect class="redzone" x="162.8" y="27" width="15.2" height="6.4" rx="1.2" fill="#B3261A" fill-opacity=".34"/>
     <rect class="rfill" x="26" y="27" width="0" height="6.4" rx="1.5" fill="#1D2A2C" data-w="152"/>
-    <text x="26" y="39.4" font-size="3.4" font-weight="700" letter-spacing=".3" fill="#3E4F4B">AIR 24°C</text>
     <text x="26" y="47" font-size="3.4" font-weight="700" letter-spacing=".5" fill="#3E4F4B">RPM</text>
     <text x="26" y="55" font-size="6.4" font-weight="800" fill="#0E1719" class="rpmval">0</text>
     <text x="120" y="62" text-anchor="end" font-size="28" font-weight="800" fill="#0E1719" class="spd">0.0</text>
     <text x="123" y="62" font-size="6.2" font-weight="800" fill="#263533" class="unit">mph</text>
-    <text x="176" y="43" text-anchor="end" font-size="8" font-weight="800" fill="#1A2624">12:45</text>
-    <text x="176" y="51.5" text-anchor="end" font-size="4.6" font-weight="700" fill="#2E3E3B">TRIP 004.2</text>
     <text x="176" y="59.5" text-anchor="end" font-size="3.4" font-weight="700" letter-spacing=".5" fill="#3E4F4B">GEAR</text>
     <text x="176" y="72.5" text-anchor="end" font-size="12.5" font-weight="800" fill="#0E1719" class="gear">G1</text>
     <text x="26" y="75.4" font-size="5.6" font-weight="800" fill="#1A2A27" class="mode">YX 125</text>
-    <text x="102" y="96.4" text-anchor="middle" font-size="4.8" font-weight="800" letter-spacing="1.2" fill="#C6CCD2">TRAIL TECH · VAPOR</text>
-    <g fill="url(#yxBtn)" stroke="#5A6068" stroke-width=".7" text-anchor="middle" font-size="6.2" font-weight="800">
-      <g class="dbtn" data-act="down"><rect x="40" y="104" width="32" height="18" rx="6" fill="url(#yxBtn)" stroke="#5A6068" stroke-width=".7"/><path d="M52.5 116 L56 112 L59.5 116" fill="none" stroke="#E6EAEE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 56 114)"/></g>
-      <g class="dbtn" data-act="cycle"><rect x="82" y="104" width="40" height="18" rx="6" fill="url(#yxBtn)" stroke="#5A6068" stroke-width=".7"/><text x="102" y="116.2" fill="#E6EAEE" font-size="5.8" letter-spacing=".6">MODE</text></g>
-      <g class="dbtn" data-act="up"><rect x="132" y="104" width="32" height="18" rx="6" fill="url(#yxBtn)" stroke="#5A6068" stroke-width=".7"/><path d="M144.5 116 L148 112 L151.5 116" fill="none" stroke="#E6EAEE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-    </g>
   </g>
-  ${Hi.lamps(53,138,.86)}
 </svg>`,sleigh:()=>{
   const px=(cx,cy,r,d)=>{const a=d*Math.PI/180;return [+(cx+Math.sin(a)*r).toFixed(2),+(cy-Math.cos(a)*r).toFixed(2)];};
   const scale=(cx,cy,cls,max,step,labStep,r0,r1,r2,fs)=>{
@@ -381,7 +285,6 @@ yx:()=>`<svg viewBox="0 0 204 148" class="dsvg" aria-hidden="true">
   </defs>
   <rect x="8" y="8" width="204" height="92" rx="20" fill="url(#slBody)" stroke="#C99A3E" stroke-width="2"/>
   <rect x="12.5" y="12.5" width="195" height="83" rx="16" fill="none" stroke="#F0D488" stroke-opacity=".45" stroke-width=".9"/>
-  <g fill="url(#slBrass)" stroke="#6B4514" stroke-width=".5"><circle cx="21" cy="19" r="2.1"/><circle cx="199" cy="19" r="2.1"/><circle cx="21" cy="89" r="2.1"/><circle cx="199" cy="89" r="2.1"/></g>
   <circle cx="54" cy="54" r="40" fill="url(#slBrass)" stroke="#6B4514" stroke-width="1"/>
   <circle cx="54" cy="54" r="36.6" fill="#2A1C0C"/>
   <circle cx="54" cy="54" r="34.5" fill="url(#slFace)" stroke="#8A6520" stroke-width=".8"/>
@@ -401,34 +304,14 @@ yx:()=>`<svg viewBox="0 0 204 148" class="dsvg" aria-hidden="true">
     <text x="134" y="80.8" text-anchor="middle" font-size="5.8" font-weight="800" letter-spacing=".6" fill="#E8C56A" class="unit">mph</text>
   </g>
   ${Hi.pwr(119,84.3,.72,32,false)}
-  <g fill="#2F8A45" stroke="#164A22" stroke-width=".5"><ellipse cx="190" cy="84" rx="4.2" ry="2.1" transform="rotate(-28 190 84)"/><ellipse cx="195" cy="88.6" rx="4.2" ry="2.1" transform="rotate(24 195 88.6)"/><ellipse cx="189" cy="89.6" rx="3.6" ry="1.8" transform="rotate(4 189 89.6)"/></g>
-  <g fill="#E23A2E" stroke="#7E130D" stroke-width=".4"><circle cx="193" cy="86" r="1.7"/><circle cx="197.5" cy="85.6" r="1.4"/><circle cx="192" cy="90.6" r="1.4"/></g>
-  <g fill="#FFF0C2" opacity=".55"><path d="M112 19 L113 21.2 L115.2 22.2 L113 23.2 L112 25.4 L111 23.2 L108.8 22.2 L111 21.2 Z"/><path d="M186 54 L186.8 55.6 L188.4 56.4 L186.8 57.2 L186 58.8 L185.2 57.2 L183.6 56.4 L185.2 55.6 Z"/></g>
-  ${Hi.lamps(67,106,.86)}
 </svg>`
 },
-vexa:()=>`<svg viewBox="0 0 216 118" class="dsvg" aria-hidden="true">
+vexa:()=>`<svg viewBox="0 0 128 118" class="dsvg" aria-hidden="true">
   <defs>
-    <linearGradient id="vxWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33383F"/><stop offset=".3" stop-color="#1B1E22"/><stop offset="1" stop-color="#0B0C0E"/></linearGradient>
     <linearGradient id="vxPod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#272B31"/><stop offset=".45" stop-color="#121417"/><stop offset="1" stop-color="#060708"/></linearGradient>
     <linearGradient id="vxLcd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F0D0"/><stop offset=".55" stop-color="#94DEAF"/><stop offset="1" stop-color="#6EC48F"/></linearGradient>
     <radialGradient id="vxGlass" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="#1A2B22"/><stop offset=".65" stop-color="#0B120F"/><stop offset="1" stop-color="#040605"/></radialGradient>
   </defs>
-  <rect x="94" y="30" width="118" height="48" rx="14" fill="url(#vxWing)" stroke="#000" stroke-width="1"/>
-  <path d="M108 31.8 H202" fill="none" stroke="#6C747E" stroke-opacity=".45" stroke-width="1" stroke-linecap="round"/>
-  <circle cx="121" cy="39" r="1.7" fill="#0A0B0D"/><circle cx="121" cy="69" r="1.7" fill="#0A0B0D"/>
-  <g class="dbtn" data-act="cycle"><rect x="132" y="44" width="38" height="16" rx="8" fill="#1C2025" stroke="#3E454E" stroke-width=".9"/><text x="151" y="55.2" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="6" font-weight="800" letter-spacing=".5" fill="#E8EEF4">MODE</text></g>
-  <circle cx="190" cy="52" r="11.5" fill="#14171A" stroke="#D8342A" stroke-width="3"/>
-  <circle cx="190" cy="52" r="6.6" fill="none" stroke="#D8342A" stroke-opacity=".35" stroke-width=".8"/>
-  <path d="M186.9 49.4 A4.4 4.4 0 1 0 193.1 49.4" fill="none" stroke="#FF6A5E" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M190 46.6 V51.4" stroke="#FF6A5E" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="190" y="70.6" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="3.6" font-weight="800" letter-spacing=".6" fill="#FF8A7E">PWR</text>
-  <path d="M198 74 Q212 76 212 92 Q208 82 194 80 Z" fill="#1D2024" stroke="#000" stroke-width=".6"/>
-  <rect x="116" y="81" width="96" height="21" rx="6" fill="#14171A" stroke="#343A42" stroke-width=".8"/>
-  <rect x="120" y="85" width="42" height="13" rx="3.5" fill="#2A1B12" stroke="#D8342A" stroke-width=".7"/>
-  <text x="141" y="93.8" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="4.6" font-weight="800" letter-spacing=".4" fill="#FFB199">TURBO</text>
-  <rect x="166" y="85" width="42" height="13" rx="3.5" fill="#12241C" stroke="#3FBF6F" stroke-width=".7"/>
-  <text x="187" y="93.8" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="4.6" font-weight="800" letter-spacing=".4" fill="#8FF0B8">DUAL</text>
   <circle cx="64" cy="54" r="48" fill="url(#vxPod)" stroke="#000" stroke-width="1.2"/>
   <circle cx="64" cy="54" r="45" fill="none" stroke="#D8342A" stroke-width="4.5"/>
   <circle cx="64" cy="54" r="40.5" fill="url(#vxGlass)" stroke="#0A0D0B" stroke-width=".8"/>
@@ -436,42 +319,13 @@ vexa:()=>`<svg viewBox="0 0 216 118" class="dsvg" aria-hidden="true">
   <path d="M27 28 Q27 20 35 20 H68 L46 82 H33 Q27 82 27 74 Z" fill="#FFFFFF" fill-opacity=".2"/>
   <g font-family="ui-monospace,Menlo,Consolas,monospace">
     <text x="33" y="30.4" font-size="5.8" font-weight="800" fill="#0E3A22" class="mode">DUAL</text>
-    <g transform="translate(84 22.6)" fill="none" stroke="#0E3A22" stroke-width=".75">
-      <rect x="0" y="0" width="13" height="6.2" rx="1.6"/><rect x="13" y="1.8" width="1.6" height="2.6" rx=".5" fill="#0E3A22" stroke="none"/>
-      <rect x="1.6" y="1.6" width="3.2" height="3" rx=".5" fill="#0E3A22" stroke="none"/><rect x="5.7" y="1.6" width="3.2" height="3" rx=".5" fill="#0E3A22" stroke="none"/><rect x="9.8" y="1.6" width="1.6" height="3" rx=".4" fill="#0E3A22" fill-opacity=".3" stroke="none"/>
-    </g>
     <text x="92" y="52.5" text-anchor="end" font-size="24" font-weight="800" fill="#0B2B19" class="spd">0</text>
     <text x="95.5" y="63.5" text-anchor="end" font-size="5.6" font-weight="800" fill="#143F29" class="unit">km/h</text>
   </g>
   ${Hi.pwr(33,68,.66,28,true)}
-  <text x="97" y="77.6" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="3" font-weight="700" letter-spacing=".3" fill="#1E4A31">TF-100</text>
-  ${Hi.lamps(59,106,.8)}
 </svg>`,
-varg:()=>`<svg viewBox="0 0 100 134" class="dsvg dsvg-varg" aria-hidden="true">
-    <defs>
-      <linearGradient id="dvAl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset=".32" stop-color="#D6D9DD"/><stop offset=".55" stop-color="#A9AEB5"/><stop offset=".78" stop-color="#E7E9EC"/><stop offset="1" stop-color="#B7BBC1"/></linearGradient>
-      <radialGradient id="dvCap" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#DCDFE3"/><stop offset=".85" stop-color="#A2A8AF"/><stop offset="1" stop-color="#8B9198"/></radialGradient>
-      <linearGradient id="dvBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34373C"/><stop offset=".45" stop-color="#121315"/><stop offset="1" stop-color="#26282C"/></linearGradient>
-    </defs>
-    <circle cx="50" cy="60" r="49" fill="#151618"/><circle cx="50" cy="60" r="49" fill="none" stroke="#2C2F33" stroke-width="1.5"/>
-    <g fill="#6C727A"><circle cx="50" cy="34" r="29"/><circle cx="50" cy="86" r="29"/><rect x="28" y="34" width="44" height="52" rx="12"/></g>
-    <g fill="url(#dvAl)"><circle cx="50" cy="34" r="27.6"/><circle cx="50" cy="86" r="27.6"/><rect x="29.4" y="35.4" width="41.2" height="49.2" rx="11"/></g>
-    <path d="M30 18 Q48 6 66 16" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
-    <path d="M52 112 Q68 110 74 98" fill="none" stroke="#7D838A" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
-    <g data-act="up" class="dbtn">
-      <circle cx="50" cy="34" r="19.5" fill="#26292D"/><circle cx="50" cy="34" r="16.5" fill="url(#dvCap)"/>
-      <ellipse cx="44.5" cy="27.5" rx="7" ry="4" fill="#FFFFFF" fill-opacity=".7" transform="rotate(-28 44.5 27.5)"/>
-      <path d="M45.5 37.5 L50 32.5 L54.5 37.5" fill="none" stroke="#7B8189" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g data-act="down" class="dbtn">
-      <circle cx="50" cy="86" r="19.5" fill="#26292D"/><circle cx="50" cy="86" r="16.5" fill="url(#dvCap)"/>
-      <ellipse cx="44.5" cy="79.5" rx="7" ry="4" fill="#FFFFFF" fill-opacity=".7" transform="rotate(-28 44.5 79.5)"/>
-      <path d="M45.5 83.5 L50 88.5 L54.5 83.5" fill="none" stroke="#7B8189" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <text x="50" y="63.5" text-anchor="middle" class="mode" fill="#FFFFFF" font-size="6.4" font-weight="800" letter-spacing=".5">80 HP</text>
-    ${Hi.lamps(11,112.5,.8)}
-    ${Hi.pwr(23,124.5,.82,26,false)}
-  </svg>`},Hi={
+varg:()=>`<svg viewBox="0 0 100 134" class="dsvg dsvg-varg" aria-hidden="true">\n    <defs>\n      <linearGradient id="dvAl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset=".32" stop-color="#D6D9DD"/><stop offset=".55" stop-color="#A9AEB5"/><stop offset=".78" stop-color="#E7E9EC"/><stop offset="1" stop-color="#B7BBC1"/></linearGradient>\n      <radialGradient id="dvCap" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#DCDFE3"/><stop offset=".85" stop-color="#A2A8AF"/><stop offset="1" stop-color="#8B9198"/></radialGradient>\n      <linearGradient id="dvBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34373C"/><stop offset=".45" stop-color="#121315"/><stop offset="1" stop-color="#26282C"/></linearGradient>\n    </defs>\n    <circle cx="50" cy="60" r="49" fill="#151618"/><circle cx="50" cy="60" r="49" fill="none" stroke="#2C2F33" stroke-width="1.5"/>\n    <g fill="#6C727A"><circle cx="50" cy="34" r="29"/><circle cx="50" cy="86" r="29"/><rect x="28" y="34" width="44" height="52" rx="12"/></g>\n    <g fill="url(#dvAl)"><circle cx="50" cy="34" r="27.6"/><circle cx="50" cy="86" r="27.6"/><rect x="29.4" y="35.4" width="41.2" height="49.2" rx="11"/></g>\n    <path d="M30 18 Q48 6 66 16" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>\n    <path d="M52 112 Q68 110 74 98" fill="none" stroke="#7D838A" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>\n    <g data-act="up" class="dbtn">\n      <circle cx="50" cy="34" r="19.5" fill="#26292D"/><circle cx="50" cy="34" r="16.5" fill="url(#dvCap)"/>\n      <ellipse cx="44.5" cy="27.5" rx="7" ry="4" fill="#FFFFFF" fill-opacity=".7" transform="rotate(-28 44.5 27.5)"/>\n      <path d="M45.5 37.5 L50 32.5 L54.5 37.5" fill="none" stroke="#7B8189" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>\n    </g>\n    <g data-act="down" class="dbtn">\n      <circle cx="50" cy="86" r="19.5" fill="#26292D"/><circle cx="50" cy="86" r="16.5" fill="url(#dvCap)"/>\n      <ellipse cx="44.5" cy="79.5" rx="7" ry="4" fill="#FFFFFF" fill-opacity=".7" transform="rotate(-28 44.5 79.5)"/>\n      <path d="M45.5 83.5 L50 88.5 L54.5 83.5" fill="none" stroke="#7B8189" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>\n    </g>\n    <g class="dpips"><circle cx="20" cy="126" r="2.6"/><circle cx="28" cy="126" r="2.6"/><circle cx="36" cy="126" r="2.6"/></g>\n    <text x="44" y="130" class="mode" fill="#FFFFFF" font-size="13" font-weight="800" letter-spacing=".5">80 HP</text>\n  </svg>`
+},Hi={
 id:null,kind:null,last:{},bootAt:-1e9,nPos:[],rPos:0,kw:0,lastT:0,lampSig:"",lastGear:"",lastRpm:"",lastFlags:"~",lastPcls:"~",lastNight:null,
 lamps(x,y,s){const L=[["tc","TC"],["brk","BRK"],["air","AIR"],["rdy","RDY"],["warn","!"]];
 let m='<g class="lamps" transform="translate('+x+' '+y+') scale('+s+')"><rect x="0" y="0" width="95" height="9" rx="3.2" fill="#0B0D10" fill-opacity=".94" stroke="#FFFFFF" stroke-opacity=".16" stroke-width=".7"/>';
@@ -506,7 +360,6 @@ return `<svg viewBox="0 0 132 140" class="dsvg" aria-hidden="true">
 ${this.pwr(31,66,.62,28,true)}
 ${this.pips(92,70,7,2.2,2)}
 <g data-act="cycle" class="dbtn"><rect x="52" y="85" width="28" height="13" rx="4.5" fill="#22262B" stroke="${ad}" stroke-width=".9"/><text x="66" y="94.2" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="7" font-weight="800" fill="${a}">M</text></g>
-${this.lamps(23,131,.84)}
 </svg>`},
 g518(o){return `<svg viewBox="0 0 210 114" class="dsvg" aria-hidden="true">
 <defs>
@@ -518,30 +371,22 @@ g518(o){return `<svg viewBox="0 0 210 114" class="dsvg" aria-hidden="true">
 <path d="M28 9.6 H186" stroke="${o.accent}" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>
 <rect x="16" y="24" width="32" height="64" rx="8" fill="#0F1012" stroke="#2C3036" stroke-width=".9"/>
 <g font-family="Archivo,Arial,sans-serif" font-size="10" font-weight="800" text-anchor="middle">
-<g class="dbtn" data-act="up"><rect x="21" y="30" width="22" height="15" rx="4" fill="url(#${o.id}Btn)" stroke="#4A515A" stroke-width=".8"/><text x="32" y="41.6" fill="#E8EDF2">+</text></g>
 <g class="dbtn" data-act="cycle"><rect x="21" y="47.5" width="22" height="15" rx="4" fill="url(#${o.id}Btn)" stroke="#4A515A" stroke-width=".8"/><text x="32" y="58.9" fill="${o.accent}">M</text></g>
-<g class="dbtn" data-act="down"><rect x="21" y="65" width="22" height="15" rx="4" fill="url(#${o.id}Btn)" stroke="#4A515A" stroke-width=".8"/><text x="32" y="76.6" fill="#E8EDF2">−</text></g>
 </g>
 <rect x="52" y="13" width="148" height="82" rx="7" fill="#050607" stroke="#262A2F" stroke-width="1.2"/>
 <rect x="54" y="15" width="144" height="78" rx="5" fill="url(#${o.id}Lcd)"/>
 <path d="M54 21 Q54 15 60 15 H120 L92 93 H60 Q54 93 54 87 Z" fill="#FFFFFF" fill-opacity=".03"/>
 <text x="197" y="11.5" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="3.8" font-weight="700" letter-spacing=".4" fill="#8F98A2">G518</text>
-<g transform="translate(171 16.5)" fill="none" stroke="#43E08A" stroke-width=".8"><rect x="0" y="0" width="18" height="7" rx="1.8"/><rect x="18" y="2" width="1.8" height="3" rx=".5" fill="#43E08A" stroke="none"/><rect x="1.8" y="1.7" width="3.8" height="3.6" rx=".5" fill="#43E08A" stroke="none"/><rect x="6.9" y="1.7" width="3.8" height="3.6" rx=".5" fill="#43E08A" stroke="none"/><rect x="12" y="1.7" width="3.8" height="3.6" rx=".5" fill="#43E08A" stroke="none"/></g>
 <g font-family="ui-monospace,Menlo,Consolas,monospace">
 <text x="62" y="25.4" font-size="5.8" font-weight="800" fill="${o.accent}" class="mode">MODE 3</text>
 <text x="138" y="55" text-anchor="end" font-size="27" font-weight="800" fill="#FFFFFF" class="spd">0</text>
 <text x="141" y="55" font-size="5.4" font-weight="700" fill="#E6EDF3" class="unit">mph</text>
-<text x="62" y="72" font-size="3.6" font-weight="700" letter-spacing=".5" fill="#7C858F">ODO</text>
-<text x="62" y="82.5" font-size="8.5" font-weight="800" fill="#EAF0F6">00412.8</text>
 </g>
 <rect x="62" y="28" width="92" height="35" rx="13" fill="none" stroke="${o.accent}" stroke-width="2.4"/>
-<circle cx="172" cy="44" r="16.5" fill="none" stroke="${o.ring}" stroke-opacity=".28" stroke-width=".8"/>
 <circle cx="172" cy="44" r="13" fill="none" stroke="${o.ring}" stroke-width="2.4"/>
 <text x="170" y="48.6" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="14" font-weight="800" fill="${o.ring}" class="lvl">3</text>
-<text x="186.5" y="41" font-family="Archivo,Arial,sans-serif" font-size="3.2" font-weight="800" letter-spacing=".3" fill="${o.ring}">PAS</text>
 ${this.pips(92,22.8,7,2.1,3)}
 ${this.pwr(132,66,.68,30,false)}
-${this.lamps(30,103,.84)}
 </svg>`},
 kindFor(t){const e=qi[t];return e?e.kind:null},
 build(){const t=Ri("hDash"),e=_.data.bike,o=this.kindFor(e);
@@ -592,12 +437,6 @@ if(dash.classList.contains("boot")!==booting)dash.classList.toggle("boot",bootin
 const night=Ne()>.55;
 if(night!==this.lastNight){this.lastNight=night;dash.dataset.night=night?"1":"0";}
 const eng=bt&&bt.b&&bt.b.engine,crash=!!St.crashed,selfTest=booting&&bootMs<520;
-if(selfTest){if(this.lampSig!=="all"){this.lampSig="all";
-dash.querySelectorAll(".lamp").forEach(l=>l.classList.add("on"));}}
-else{const L={tc:!!gt.tc,brk:(St.brk||0)>.04,air:!!Dl.air,rdy:!crash,warn:crash||!!St.scraping};
-const sig=(L.tc?1:0)+""+(L.brk?1:0)+(L.air?1:0)+(L.rdy?1:0)+(L.warn?1:0);
-if(sig!==this.lampSig){this.lampSig=sig;
-dash.querySelectorAll(".lamp").forEach(l=>l.classList.toggle("on",!!L[l.dataset.l]));}}
 const needles=dash.querySelectorAll(".needle");
 needles.forEach((n,i)=>{const mx="metric"===_.data.units?parseFloat(n.dataset.maxKmh||"100"):parseFloat(n.dataset.maxMph||"60");
 const f=Math.max(0,Math.min(1,t/mx)),target=booting?sweep:f;
