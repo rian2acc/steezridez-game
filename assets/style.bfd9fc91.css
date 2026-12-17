@@ -296,6 +296,7 @@ body.dashspd #hSpeed{display:none}
 #hDash[data-kind="rtr"] .dwrap{width:228px}
 #hDash[data-kind="zoma"] .dwrap,#hDash[data-kind="rogue"] .dwrap{width:196px}
 #hDash[data-kind="mqi"] .dwrap{width:248px}
+#hDash[data-kind="h2r"] .dwrap{width:268px}
 #hDash[data-kind="s51"] .dwrap{width:226px}
 #hDash[data-kind="yx"] .dwrap{width:190px}
 #hDash[data-kind="sleigh"] .dwrap{width:200px}
@@ -322,6 +323,7 @@ body.touchmode.hasdash.dash-varg #hFeed{top:calc(max(14px,env(safe-area-inset-to
 .touchmode #hDash[data-kind="rtr"] .dwrap{width:172px}
 .touchmode #hDash[data-kind="zoma"] .dwrap,.touchmode #hDash[data-kind="rogue"] .dwrap{width:154px}
 .touchmode #hDash[data-kind="mqi"] .dwrap{width:184px}
+.touchmode #hDash[data-kind="h2r"] .dwrap{width:196px}
 .touchmode #hDash[data-kind="s51"] .dwrap{width:180px}
 .touchmode #hDash[data-kind="yx"] .dwrap{width:132px}
 .touchmode #hDash[data-kind="sleigh"] .dwrap{width:150px}
@@ -574,3 +576,19 @@ input[type=range]:disabled{opacity:.38}
 #hDash[data-kind="mqi"] .pw .pw-lbl{font-family:Archivo,Arial,sans-serif;letter-spacing:1.15px;fill:#7E9AB0}
 #hDash[data-kind="mqi"]:not(.regen):not(.full) .pw .pw-val{fill:#F2FAFF}
 #hDash[data-kind="mqi"] .pbg{fill:#16212B;stroke:rgba(255,255,255,.1);stroke-width:.5}
+
+/* Ninja H2R dash */
+#hDash[data-kind="h2r"]{--h2A:#46E35B;--h2B:#B7FF6A;--h2C:#1E8F3A}
+#hDash[data-kind="h2r"][data-mlevel="1"]{--h2A:#FFB53D;--h2B:#FFE08A;--h2C:#A86A12}
+#hDash[data-kind="h2r"][data-mlevel="2"]{--h2A:#FF5538;--h2B:#FFB05A;--h2C:#A62616}
+#hDash[data-kind="h2r"] .h2-s{stroke:var(--h2A)}
+#hDash[data-kind="h2r"] .h2-a{fill:var(--h2A)}
+#hDash[data-kind="h2r"] .h2-b{fill:var(--h2B)}
+#hDash[data-kind="h2r"] .mode{fill:var(--h2A)}
+#hDash[data-kind="h2r"]:not(.redline) .rfill{fill:var(--h2A)}
+#hDash[data-kind="h2r"] .gfill{fill:var(--h2A)}
+#hDash[data-kind="h2r"]:not(.regen):not(.full) .pfill{fill:var(--h2A)}
+#hDash[data-kind="h2r"]:not(.regen):not(.full) .pw .pw-val{fill:#F2FAFF}
+#hDash[data-kind="h2r"] .pw .pw-lbl{font-family:Archivo,Arial,sans-serif;letter-spacing:1.15px;fill:#7E9AB0}
+#hDash[data-kind="h2r"] .pbg{fill:#121D24;stroke:rgba(255,255,255,.1);stroke-width:.5}
+#hDash[data-kind="h2r"] .dbtn[data-act="cycle"]{cursor:pointer}
