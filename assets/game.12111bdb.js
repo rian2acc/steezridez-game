@@ -447,45 +447,31 @@ vexa:()=>`<svg viewBox="0 0 216 118" class="dsvg" aria-hidden="true">
   <text x="97" y="77.6" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="3" font-weight="700" letter-spacing=".3" fill="#1E4A31">TF-100</text>
   ${Hi.lamps(59,106,.8)}
 </svg>`,
-varg:()=>`<svg viewBox="0 0 210 118" class="dsvg" aria-hidden="true">
-  <defs>
-    <linearGradient id="vgCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262B"/><stop offset=".3" stop-color="#121417"/><stop offset="1" stop-color="#070809"/></linearGradient>
-    <linearGradient id="vgScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFDFE"/><stop offset=".6" stop-color="#F3F6F9"/><stop offset="1" stop-color="#E4EAF0"/></linearGradient>
-  </defs>
-  <rect x="6" y="8" width="198" height="86" rx="20" fill="url(#vgCase)" stroke="#000" stroke-width="1.2"/>
-  <rect x="9.5" y="11.5" width="191" height="79" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity=".07" stroke-width=".9"/>
-  <path d="M28 10 H180" fill="none" stroke="#7A828C" stroke-opacity=".4" stroke-width="1" stroke-linecap="round"/>
-  <g fill="#2C3036" stroke="#08090A" stroke-width=".7"><circle cx="16" cy="18" r="2.1"/><circle cx="16" cy="84" r="2.1"/><circle cx="194" cy="18" r="2.1"/><circle cx="194" cy="84" r="2.1"/></g>
-  <g stroke="#0A0B0C" stroke-width=".7"><path d="M14.6 18 H17.4 M16 16.6 V19.4"/><path d="M14.6 84 H17.4 M16 82.6 V85.4"/><path d="M192.6 18 H195.4 M194 16.6 V19.4"/><path d="M192.6 84 H195.4 M194 82.6 V85.4"/></g>
-  <rect x="20" y="15" width="154" height="72" rx="13" fill="#050607" stroke="#2A2E34" stroke-width="1.2"/>
-  <rect x="24" y="19" width="146" height="64" rx="9" fill="url(#vgScr)"/>
-  <path d="M24 28 Q24 19 33 19 H104 L62 83 H33 Q24 83 24 74 Z" fill="#FFFFFF" fill-opacity=".5"/>
-  <g font-family="Archivo,Arial,sans-serif" fill="#12161C">
-    <g transform="translate(31 23.4)" fill="none" stroke="#52606E" stroke-width=".8">
-      <rect x="0" y="0" width="14" height="6.4" rx="1.6"/><rect x="14" y="1.9" width="1.6" height="2.6" rx=".5" fill="#52606E" stroke="none"/>
-      <rect x="1.6" y="1.6" width="3" height="3.2" rx=".5" fill="#2E9E5B" stroke="none"/><rect x="5.4" y="1.6" width="3" height="3.2" rx=".5" fill="#2E9E5B" stroke="none"/><rect x="9.2" y="1.6" width="3" height="3.2" rx=".5" fill="#2E9E5B" stroke="none"/>
+varg:()=>`<svg viewBox="0 0 100 134" class="dsvg dsvg-varg" aria-hidden="true">
+    <defs>
+      <linearGradient id="dvAl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset=".32" stop-color="#D6D9DD"/><stop offset=".55" stop-color="#A9AEB5"/><stop offset=".78" stop-color="#E7E9EC"/><stop offset="1" stop-color="#B7BBC1"/></linearGradient>
+      <radialGradient id="dvCap" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#DCDFE3"/><stop offset=".85" stop-color="#A2A8AF"/><stop offset="1" stop-color="#8B9198"/></radialGradient>
+      <linearGradient id="dvBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34373C"/><stop offset=".45" stop-color="#121315"/><stop offset="1" stop-color="#26282C"/></linearGradient>
+    </defs>
+    <circle cx="50" cy="60" r="49" fill="#151618"/><circle cx="50" cy="60" r="49" fill="none" stroke="#2C2F33" stroke-width="1.5"/>
+    <g fill="#6C727A"><circle cx="50" cy="34" r="29"/><circle cx="50" cy="86" r="29"/><rect x="28" y="34" width="44" height="52" rx="12"/></g>
+    <g fill="url(#dvAl)"><circle cx="50" cy="34" r="27.6"/><circle cx="50" cy="86" r="27.6"/><rect x="29.4" y="35.4" width="41.2" height="49.2" rx="11"/></g>
+    <path d="M30 18 Q48 6 66 16" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+    <path d="M52 112 Q68 110 74 98" fill="none" stroke="#7D838A" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
+    <g data-act="up" class="dbtn">
+      <circle cx="50" cy="34" r="19.5" fill="#26292D"/><circle cx="50" cy="34" r="16.5" fill="url(#dvCap)"/>
+      <ellipse cx="44.5" cy="27.5" rx="7" ry="4" fill="#FFFFFF" fill-opacity=".7" transform="rotate(-28 44.5 27.5)"/>
+      <path d="M45.5 37.5 L50 32.5 L54.5 37.5" fill="none" stroke="#7B8189" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <text x="49" y="29" font-size="4.6" font-weight="800" fill="#3A464F">87%</text>
-    <path d="M86 29 L97 24.2 L108 29 L104.2 27.3 L97 30.4 L89.8 27.3 Z" fill="#46708F"/>
-    <text x="165" y="29" text-anchor="end" font-size="4.6" font-weight="700" fill="#6A7680">12:40</text>
-    <text x="31" y="41" font-size="3.4" font-weight="800" letter-spacing=".7" fill="#8A949D">MODE</text>
-    <text x="31" y="52" font-size="7.6" font-weight="800" fill="#157A43" class="mode">80 HP</text>
-    <text x="128" y="61" text-anchor="end" font-size="30" font-weight="900" fill="#0F1419" class="spd">0</text>
-    <text x="131" y="61" font-size="6.6" font-weight="800" fill="#5E6873" class="unit">mph</text>
-    <text x="165" y="63" text-anchor="end" font-size="3.2" font-weight="800" letter-spacing=".5" fill="#8A949D">TRIP</text>
-    <text x="165" y="69.6" text-anchor="end" font-size="5.2" font-weight="800" fill="#3A464F">004.2</text>
-    <g fill="none" stroke="#6A7680" stroke-width=".8">
-      <circle cx="84" cy="77.4" r="1.5"/><path d="M84 74.8 V75.5 M84 79.3 V80 M81.4 77.4 H82.1 M85.9 77.4 H86.6"/>
-      <circle cx="106" cy="76.8" r="1.2"/><path d="M103.8 79.8 Q106 77.6 108.2 79.8"/>
+    <g data-act="down" class="dbtn">
+      <circle cx="50" cy="86" r="19.5" fill="#26292D"/><circle cx="50" cy="86" r="16.5" fill="url(#dvCap)"/>
+      <ellipse cx="44.5" cy="79.5" rx="7" ry="4" fill="#FFFFFF" fill-opacity=".7" transform="rotate(-28 44.5 79.5)"/>
+      <path d="M45.5 83.5 L50 88.5 L54.5 83.5" fill="none" stroke="#7B8189" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <path d="M95 75.2 L98.4 76.9 L98.4 78.7 L95 80.4 L91.6 78.7 L91.6 76.9 Z" fill="#D8342A"/>
-  </g>
-  ${Hi.pwr(31,68,.74,38,true)}
-  <g class="dbtn" data-act="cycle"><circle cx="187" cy="51" r="6.4" fill="#2B2F35" stroke="#4A4F57" stroke-width=".9"/><path d="M184.4 49.8 A3.4 3.4 0 1 0 189.6 49.8" fill="none" stroke="#C9D2DA" stroke-width="1.3" stroke-linecap="round"/><path d="M187 47.4 V50.6" stroke="#C9D2DA" stroke-width="1.3" stroke-linecap="round"/></g>
-  <rect x="86" y="91" width="38" height="8" rx="4" fill="#17191C" stroke="#2E3237" stroke-width=".9"/>
-  <circle cx="105" cy="98.4" r="5.2" fill="#101214" stroke="#383D44" stroke-width="1.1"/><circle cx="105" cy="98.4" r="1.7" fill="#2A2E33"/>
-  ${Hi.lamps(58,105,.82)}
-</svg>`},Hi={
+    <text x="50" y="63.5" text-anchor="middle" class="mode" fill="#FFFFFF" font-size="6.4" font-weight="800" letter-spacing=".5">80 HP</text>
+    ${Hi.lamps(11,112.5,.8)}
+    ${Hi.pwr(23,124.5,.82,26,false)}
+  </svg>`},Hi={
 id:null,kind:null,last:{},bootAt:-1e9,nPos:[],rPos:0,kw:0,lastT:0,lampSig:"",lastGear:"",lastRpm:"",lastFlags:"~",lastPcls:"~",lastNight:null,
 lamps(x,y,s){const L=[["tc","TC"],["brk","BRK"],["air","AIR"],["rdy","RDY"],["warn","!"]];
 let m='<g class="lamps" transform="translate('+x+' '+y+') scale('+s+')"><rect x="0" y="0" width="95" height="9" rx="3.2" fill="#0B0D10" fill-opacity=".94" stroke="#FFFFFF" stroke-opacity=".16" stroke-width=".7"/>';
@@ -564,11 +550,12 @@ delete t.dataset.night;
 this.bootAt="play"===gl.state?performance.now():-1e9;
 t.classList.toggle("none",!o);
 t.dataset.kind=o||"";
-document.body.classList.toggle("dashspd",!!o);
+document.body.classList.toggle("dashspd",!!o&&"varg"!==o);
+document.body.classList.toggle("dash-varg","varg"===o);
 document.body.classList.toggle("hasdash",!!o);
 const w=t.querySelector(".dwrap");
 w.innerHTML=o&&Ii[o]?Ii[o]():'';
-if("varg"===o||"ub"===o||"thr"===o||"rtr"===o||"yx"===o)t.dataset.scheme="light";else delete t.dataset.scheme;
+if("ub"===o||"thr"===o||"rtr"===o||"yx"===o)t.dataset.scheme="light";else delete t.dataset.scheme;
 this.refresh(!1)},
 refresh(flash){if(!this.kind)return;
 const e=this.id,o=qi[e],s=Oi.idx(e),a=Ri("hDash");

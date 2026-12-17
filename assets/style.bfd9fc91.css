@@ -283,6 +283,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 #speed{font-size:clamp(34px,8vh,72px);font-stretch:125%;font-weight:900;line-height:.9;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
 #speedunit{font:700 clamp(12px,2vh,15px)/1 var(--ui);color:var(--mute)}
 #hDash{left:max(18px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+#hDash[data-kind="varg"]{bottom:auto;top:38vh}
 body.dashspd #hSpeed{display:none}
 #hDash.none{display:none}
 #hDash .dwrap{width:200px;line-height:0}
@@ -299,7 +300,7 @@ body.dashspd #hSpeed{display:none}
 #hDash[data-kind="yx"] .dwrap{width:190px}
 #hDash[data-kind="sleigh"] .dwrap{width:200px}
 #hDash[data-kind="vexa"] .dwrap{width:196px}
-#hDash[data-kind="varg"] .dwrap{width:186px}
+#hDash[data-kind="varg"] .dwrap{width:128px}
 #hDash .dsvg{width:100%;height:auto;overflow:visible;display:block}
 #hDash .dbtn{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:center}
 #hDash .dbtn.press{animation:dPress .22s var(--ease)}
@@ -310,6 +311,7 @@ body.dashspd #hSpeed{display:none}
 @keyframes dNudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
 .touchmode #hDash{top:calc(max(14px,env(safe-area-inset-top,0px)) + 92px);bottom:auto}
 body.touchmode.hasdash #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 206px)}
+body.touchmode.hasdash.dash-varg #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 240px)}
 .touchmode #hDash .dwrap{width:150px}
 .touchmode #hDash[data-kind="sur"] .dwrap{width:164px}
 .touchmode #hDash[data-kind="ub"] .dwrap{width:200px}
@@ -324,7 +326,7 @@ body.touchmode.hasdash #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 
 .touchmode #hDash[data-kind="yx"] .dwrap{width:132px}
 .touchmode #hDash[data-kind="sleigh"] .dwrap{width:150px}
 .touchmode #hDash[data-kind="vexa"] .dwrap{width:160px}
-.touchmode #hDash[data-kind="varg"] .dwrap{width:146px}
+.touchmode #hDash[data-kind="varg"] .dwrap{width:96px}
 @media (prefers-reduced-motion:reduce){#hDash .dbtn.press,#hDash.flash .dsvg,#hDash.nudge .dwrap{animation:none}}
 #hGauge{top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:clamp(84px,17vh,150px);height:clamp(54px,10vh,88px)}
 .touchmode #hSpeed{left:50%;transform:translateX(-50%)}
@@ -358,7 +360,7 @@ body.touchmode.hasdash #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 
 #hudBar .hsz output{min-width:3.2em;color:var(--mute);font-variant-numeric:tabular-nums}
 #hud.edit .hb.sel{outline:2px solid var(--red)}
 #hScore,#hFlow,#hFeed{transform-origin:0 0}#hWheelie{transform-origin:100% 0}#hSpeed{transform-origin:0 100%}#hGauge{transform-origin:50% 0}
-#hDash{transform-origin:0 100%}.touchmode #hDash{transform-origin:0 0}
+#hDash{transform-origin:0 100%}#hDash[data-kind="varg"]{transform-origin:0 50%}.touchmode #hDash{transform-origin:0 0}
 #touch{position:absolute;inset:0;z-index:12;pointer-events:none}
 .tbtn{position:absolute;pointer-events:auto;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,12,.5);color:var(--text);font:700 13px/1.1 var(--ui);border-radius:50%;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;transition:transform .1s,background-color .1s}
 .tbtn.on{background:rgba(241,240,236,.9);color:var(--bg);transform:scale(.94)}
@@ -513,7 +515,6 @@ body.touchmode.hasdash #hFeed{top:calc(max(14px,env(safe-area-inset-top,0px)) + 
 #hDash .pbg{fill:#1C252E;stroke:rgba(255,255,255,.16);stroke-width:.4}
 #hDash .pw.lt .pbg{fill:rgba(10,25,35,.16);stroke:rgba(10,25,35,.3)}
 #hDash .pfill{fill:#3FD0FF}
-#hDash[data-kind="varg"] .pfill{fill:#2F7BFF}
 #hDash[data-kind="zoma"] .pfill{fill:#FF9A2E}
 #hDash[data-kind="rogue"] .pfill{fill:#FFD23F}
 #hDash[data-kind="mqi"] .pfill{fill:var(--mqA)}
