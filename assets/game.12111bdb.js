@@ -157,30 +157,48 @@ thr:()=>`<svg viewBox="0 0 196 124" class="dsvg" aria-hidden="true">
 </svg>`,zoma:()=>Hi.g518({id:"zo",b0:"#3A2318",accent:"#FF8A1E",ring:"#F5E04B"}),
 rogue:()=>Hi.g518({id:"ro",b0:"#3A3218",accent:"#FFD23F",ring:"#FFE35A"}),
 mqi:()=>{
-  return `<svg viewBox="0 0 260 140" class="dsvg" aria-hidden="true">
+  return `<svg viewBox="0 0 260 144" class="dsvg" aria-hidden="true">
   <defs>
-    <linearGradient id="mqBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3138"/><stop offset=".16" stop-color="#171B20"/><stop offset="1" stop-color="#080A0D"/></linearGradient>
-    <linearGradient id="mqScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1820"/><stop offset=".55" stop-color="#081018"/><stop offset="1" stop-color="#030609"/></linearGradient>
-    <linearGradient id="mqBtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242B33"/><stop offset="1" stop-color="#11161B"/></linearGradient>
+    <linearGradient id="mqBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#313946"/><stop offset=".18" stop-color="#181D24"/><stop offset="1" stop-color="#07090C"/></linearGradient>
+    <linearGradient id="mqScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1B26"/><stop offset=".55" stop-color="#081019"/><stop offset="1" stop-color="#030609"/></linearGradient>
+    <linearGradient id="mqBtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A323D"/><stop offset="1" stop-color="#10151B"/></linearGradient>
   </defs>
-  <path d="M22 6 H238 Q254 6 254 22 V106 Q254 124 238 124 H22 Q6 124 6 106 V22 Q6 6 22 6 Z" fill="url(#mqBody)" stroke="#000" stroke-width="1.2"/>
-  <path d="M34 8 Q130 4 226 8" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.2" stroke-linecap="round"/>
-  <rect x="16" y="17" width="228" height="92" rx="10" fill="url(#mqScr)" stroke="#1E2A35" stroke-width="1"/>
-  <path d="M16 26 Q16 17 25 17 H124 L82 109 H25 Q16 109 16 100 Z" fill="#4FA8D8" fill-opacity=".045"/>
+  <path d="M26 4 H234 L256 26 V118 L234 140 H26 L4 118 V26 Z" fill="url(#mqBody)" stroke="#000" stroke-width="1.2"/>
+  <path d="M28.5 7 H231.5 L252.5 28.5 V115.5 L231.5 137 H28.5 L7.5 115.5 V28.5 Z" fill="none" class="mq-s" stroke-opacity=".42" stroke-width="1"/>
+  <rect x="13" y="14" width="234" height="98" rx="9" fill="url(#mqScr)" stroke="#1E2E3C" stroke-width="1"/>
+  <path d="M13 50 L66 14 H96 L13 68 Z" fill="#FFFFFF" fill-opacity=".035"/>
+  <rect x="25" y="21.5" width="3.2" height="9" rx="1" class="mq-f"/>
   <g font-family="Archivo,Arial,sans-serif">
-    <text x="24" y="29.6" font-size="10.5" font-weight="900" letter-spacing=".6" fill="#EAF4FB">VEXA</text>
-    <text x="62.5" y="29.4" font-size="6.2" font-weight="700" letter-spacing=".4" fill="#8FB2C9">MQi 200</text>
-    <text x="24" y="80" font-size="10" font-weight="800" fill="#EAF4FB" class="mqi-range">148 km</text>
-    <text x="24" y="91" font-size="4" font-weight="700" letter-spacing=".7" fill="#6E8A9C">RANGE</text>
-    <rect x="100" y="39" width="48" height="16" rx="4" fill="#FFFFFF" fill-opacity=".07" stroke="#3FE7FF" stroke-width=".9" class="mq-s"/>
-    <text x="124" y="50" text-anchor="middle" font-size="7.4" font-weight="800" fill="#3FE7FF" class="mode">CITY</text>
-    <text x="236" y="66" text-anchor="end" font-size="38" font-weight="800" class="spd mq-speed" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#FF5A36">0</text>
-    <text x="238" y="83" text-anchor="end" font-size="7" font-weight="800" fill="#3FE7FF" class="unit mq-f">km/h</text>
+    <text x="32.5" y="29.8" font-size="11" font-weight="900" letter-spacing=".7" fill="#EAF4FB">VEXA</text>
+    <text x="74" y="29.4" font-size="6.2" font-weight="700" letter-spacing=".4" fill="#8FB2C9">MQi 200</text>
   </g>
-  ${Hi.pwr(100,82,.72,32,false)}
-  <rect x="24" y="95" width="212" height="7" rx="3.5" fill="#141E27"/>
-  <rect x="24" y="95" width="0" height="7" rx="3.5" fill="#3FE7FF" class="gfill mq-f" data-w="212" data-max-mph="125" data-max-kmh="200"/>
-  <g class="dbtn" data-act="cycle"><rect x="106" y="112" width="48" height="10.5" rx="5.2" fill="url(#mqBtn)" stroke="#33404D" stroke-width=".8"/><text x="130" y="119.2" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="4.6" font-weight="800" letter-spacing=".8" fill="#C9D7E3">MODE</text></g>
+  <g>
+    <rect x="178" y="19" width="60" height="15.5" rx="7.75" class="mq-s mq-acfill" fill-opacity=".13" stroke-width=".9"/>
+    <circle cx="187.6" cy="26.75" r="2.2" class="mq-f"/>
+    <text x="211" y="29.8" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="8.2" font-weight="900" letter-spacing=".9" class="mode mq-f">CITY</text>
+  </g>
+  <path d="M136 42 L130 100" stroke="#FFFFFF" stroke-opacity=".07" stroke-width="1"/>
+  <g class="pw">
+    <text class="pw-lbl" x="26" y="46.6" font-size="6.6" font-weight="800" letter-spacing="1.15">POWER</text>
+    <text class="pw-val" x="25.5" y="75.5" font-size="25" font-weight="800">0 kW</text>
+    <rect class="pbg" x="26" y="83" width="98" height="8" rx="3"/>
+    <rect class="pfill" x="26" y="83" width="0" height="8" rx="3" data-w="98"/>
+    <g fill="#0A1320" opacity=".8"><rect x="50" y="83" width="1" height="8"/><rect x="74.5" y="83" width="1" height="8"/><rect x="99" y="83" width="1" height="8"/></g>
+  </g>
+  <text x="26" y="106.2" font-family="Archivo,Arial,sans-serif" font-size="6" font-weight="800" letter-spacing="1" fill="#6F8BA1">RANGE</text>
+  <text class="mqi-range" x="126" y="107" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="13" font-weight="800" fill="#EAF4FB">148 km</text>
+  <text x="240" y="46.6" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="6.6" font-weight="800" letter-spacing="1.15" fill="#7E9AB0">SPEED</text>
+  <text class="spd mq-speed" x="240" y="86.5" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="50" font-weight="800">0</text>
+  <rect x="142" y="92" width="98" height="5" rx="2.5" fill="#141E27"/>
+  <rect class="gfill mq-f" x="142" y="92" width="0" height="5" rx="2.5" data-w="98" data-max-kmh="200" data-max-mph="125"/>
+  <text class="unit mq-f" x="238" y="107" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="10.5" font-weight="800" letter-spacing=".6">km/h</text>
+  <g data-act="cycle" class="dbtn">
+    <rect x="60" y="112" width="140" height="28" fill="#000" fill-opacity="0" pointer-events="all"/>
+    <rect x="88" y="118" width="84" height="17" rx="8.5" fill="url(#mqBtn)" class="mq-s" stroke-opacity=".75" stroke-width=".9"/>
+    <path d="M100 123.5 L96 126.5 L100 129.5" fill="none" class="mq-s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 123.5 L164 126.5 L160 129.5" fill="none" class="mq-s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="130" y="129.3" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="7" font-weight="900" letter-spacing="1.3" fill="#EAF4FB">MODE</text>
+  </g>
 </svg>`
 },s51:()=>{
   const px=(cx,cy,r,d)=>{const a=d*Math.PI/180;return [+(cx+Math.sin(a)*r).toFixed(2),+(cy-Math.cos(a)*r).toFixed(2)];};

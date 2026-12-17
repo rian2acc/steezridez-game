@@ -321,7 +321,7 @@ body.touchmode.hasdash.dash-varg #hFeed{top:calc(max(14px,env(safe-area-inset-to
 .touchmode #hDash[data-kind="thr"] .dwrap{width:138px}
 .touchmode #hDash[data-kind="rtr"] .dwrap{width:172px}
 .touchmode #hDash[data-kind="zoma"] .dwrap,.touchmode #hDash[data-kind="rogue"] .dwrap{width:154px}
-.touchmode #hDash[data-kind="mqi"] .dwrap{width:170px}
+.touchmode #hDash[data-kind="mqi"] .dwrap{width:184px}
 .touchmode #hDash[data-kind="s51"] .dwrap{width:180px}
 .touchmode #hDash[data-kind="yx"] .dwrap{width:132px}
 .touchmode #hDash[data-kind="sleigh"] .dwrap{width:150px}
@@ -568,3 +568,9 @@ input[type=range]:disabled{opacity:.38}
   .panelx{width:44px;height:44px;top:8px;right:8px}
   .panel>h2{padding-right:52px}
 }
+
+/* mqi sport dash */
+#hDash[data-kind="mqi"] .mq-acfill{fill:var(--mqA)}
+#hDash[data-kind="mqi"] .pw .pw-lbl{font-family:Archivo,Arial,sans-serif;letter-spacing:1.15px;fill:#7E9AB0}
+#hDash[data-kind="mqi"]:not(.regen):not(.full) .pw .pw-val{fill:#F2FAFF}
+#hDash[data-kind="mqi"] .pbg{fill:#16212B;stroke:rgba(255,255,255,.1);stroke-width:.5}
