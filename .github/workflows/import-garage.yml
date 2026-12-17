@@ -1,0 +1,32 @@
+name: import-garage
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Signed package URL
+        required: true
+      dest:
+        description: Destination folder
+        required: true
+        default: "."
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack
+        shell: bash
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          curl -fsSL -A "$UA" "${{ inputs.url }}" -o /tmp/pkg.zip
+          mkdir -p "${{ inputs.dest }}"
+          unzip -o /tmp/pkg.zip -d "${{ inputs.dest }}"
+      - name: Commit
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Polish menus, settings and ride feedback"; git push; fi
