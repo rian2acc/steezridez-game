@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Steezridez</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kaushan+Script&family=Unbounded:wght@400..900&display=swap">
-<link rel="stylesheet" href="assets/style.bfd9fc91.css?v=dash6">
+<link rel="stylesheet" href="assets/style.bfd9fc91.css?v=polish2">
 <link rel="stylesheet" href="assets/mp.css">
 
 </head>
@@ -146,6 +149,7 @@
 
   <section id="scrSet" class="screen panel-wrap" hidden>
     <div class="panel">
+      <button class="panelx" data-back type="button" aria-label="Close settings">×</button>
       <h2>Settings</h2>
       <div class="setnav">
         <button class="navitem" id="bExtras"><b>Extras</b><span>Redeem a promo code</span></button>
@@ -160,6 +164,8 @@
         <div class="seg" id="segGfx"><button data-v="enhanced">Enhanced</button><button data-v="classic">Classic</button></div>
         <span>Detail</span>
         <div class="seg" id="segQual"><button data-v="high">Sharp</button><button data-v="low">Fast</button></div>
+        <span>Sound</span>
+        <div class="seg" id="segMute"><button data-v="on">On</button><button data-v="off">Off</button></div>
         <label for="rSfx">Bike sound</label><input id="rSfx" type="range" min="0" max="1" step="0.05">
         <label for="rMus">Music</label><input id="rMus" type="range" min="0" max="1" step="0.05">
         <span>Time of day</span>
@@ -197,6 +203,7 @@
 
   <section id="scrExtras" class="screen panel-wrap" hidden>
     <div class="panel">
+      <button class="panelx" data-back-set type="button" aria-label="Close extras">×</button>
       <h2>Extras</h2>
       <p class="lead">Have a promo code? Enter it below.</p>
       <form class="coderow" id="codeForm" autocomplete="off" novalidate>
@@ -210,6 +217,7 @@
 
   <section id="scrCredits" class="screen panel-wrap" hidden>
     <div class="panel">
+      <button class="panelx" data-back-set type="button" aria-label="Close credits">×</button>
       <h2>Credits</h2>
       <div class="credits">
         <p class="crrole">Created and owned by</p>
@@ -232,8 +240,10 @@
 
   <section id="scrHelp" class="screen panel-wrap" hidden>
     <div class="panel">
+      <button class="panelx" data-back type="button" aria-label="Close how to ride">×</button>
       <h2>How to ride</h2>
       <p>A wheelie is a balance between gas and gravity. Gas lifts the front, letting off lets it fall. The gauge at the top shows your angle: keep the needle in the white band.</p>
+      <p class="touchhint">On a touch screen, the buttons on screen replace the keys: Gas and Brake on the sides, Pop, and the trick buttons (Seat stand, Knee knock, One hand, Side saddle and the rest). The buttons on the dashboard change the ride mode. Use the pause button at the top right to pause.</p>
       <div class="keys">
         <span><kbd>D</kbd> <kbd>→</kbd></span><span>Gas. The torque is instant, so tap it.</span>
         <span><kbd>A</kbd> <kbd>←</kbd></span><span>Brake. In a wheelie it is the rear brake, and it drops the nose.</span>
@@ -264,6 +274,7 @@
   <section id="scrPause" class="screen panel-wrap" hidden>
     <div class="panel" style="max-width:380px">
       <h2>Paused</h2>
+      <p class="pausestat" id="pauseStat" hidden></p>
       <div class="menu">
         <button class="btn primary" id="bResume">Keep riding</button>
         <button class="btn" id="bRestart">Ride again</button>
@@ -309,7 +320,7 @@
   <div id="rotate">Turn your phone sideways to ride.</div>
 </div>
 <script data-sg src="assets/sg.13c884f3.js"></script>
-<script data-sg src="assets/game.12111bdb.js?v=dash6"></script>
+<script data-sg src="assets/game.12111bdb.js?v=polish2"></script>
 <script src="assets/peerjs.min.js"></script>
 <script src="assets/mp.js"></script>
 
