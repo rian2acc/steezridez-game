@@ -592,3 +592,14 @@ input[type=range]:disabled{opacity:.38}
 #hDash[data-kind="h2r"] .pw .pw-lbl{font-family:Archivo,Arial,sans-serif;letter-spacing:1.15px;fill:#7E9AB0}
 #hDash[data-kind="h2r"] .pbg{fill:#121D24;stroke:rgba(255,255,255,.1);stroke-width:.5}
 #hDash[data-kind="h2r"] .dbtn[data-act="cycle"]{cursor:pointer}
+
+/* Piaggio Typhoon dash */
+#hDash[data-kind="typhoon"] .dwrap{width:236px}
+.touchmode #hDash[data-kind="typhoon"] .dwrap{width:188px}
+#hDash[data-kind="typhoon"]{--tyA:#2E8FE8;--tyB:#74D8FF;--tyC:#FFB648}
+#hDash[data-kind="typhoon"] .pw .pw-lbl{font-family:Archivo,Arial,sans-serif;font-weight:800;letter-spacing:.8px;fill:#6FA6CC}
+#hDash[data-kind="typhoon"] .pw .pw-val{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#E8F8FF}
+#hDash[data-kind="typhoon"] .pbg{fill:#0C2238;stroke:rgba(120,190,240,.22);stroke-width:.5}
+#hDash[data-kind="typhoon"]:not(.regen):not(.full) .pfill{fill:#4FD8FF}
+#hDash[data-kind="typhoon"]:not(.regen):not(.full) .pw .pw-val{fill:#E8F8FF}
+#hDash[data-kind="typhoon"].full .pw .pw-val{fill:#FFD0A6}
