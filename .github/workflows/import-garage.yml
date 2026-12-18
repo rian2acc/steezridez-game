@@ -1,0 +1,54 @@
+name: Import game build
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Zip URL
+        required: true
+      files:
+        description: Space-separated file paths
+        required: true
+      message:
+        description: Commit message
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: import-garage
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and extract
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/import
+          curl -fsSL -o /tmp/import.zip "$URL"
+          unzip -q /tmp/import.zip -d /tmp/import
+      - name: Apply files
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          set -euo pipefail
+          for f in $FILES; do
+            if [ ! -f "/tmp/import/$f" ]; then echo "Missing $f in zip"; exit 1; fi
+            mkdir -p "$(dirname "$f")"
+            cp "/tmp/import/$f" "$f"
+          done
+      - name: Commit
+        env:
+          MSG: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "$MSG"
+          git push origin HEAD:main
