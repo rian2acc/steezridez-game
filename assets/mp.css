@@ -83,3 +83,16 @@
   .mp-codebox{flex-wrap:wrap}
   .mp-codebox b{flex-basis:100%;order:3}
 }
+
+/* ---- glow up polish ---- */
+.mp-head h2{background:linear-gradient(180deg,#FFFFFF 30%,#C3C8D0 72%,#8B919B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.mp-codebox{background:linear-gradient(180deg,rgba(30,30,36,.9),rgba(18,18,23,.9));border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.3)}
+.mp-codebox b{background:linear-gradient(180deg,#FFFFFF 30%,#C3C8D0 75%,#8B919B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.mp-input{transition:border-color .2s,box-shadow .2s}
+.mp-input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,59,47,.16)}
+.mp-players li.me{border-color:rgba(255,59,47,.45);background:linear-gradient(90deg,rgba(255,59,47,.12),rgba(255,59,47,.02)),var(--panel2);box-shadow:inset 0 0 0 1px rgba(255,59,47,.12)}
+.mp-result-card{background:linear-gradient(180deg,rgba(24,24,29,.97),rgba(13,13,16,.98));border-color:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.7)}
+.mp-hud-mode,.mp-hud-player,.mp-hud-actions .btn,.mp-hud-msg{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mp-hud-timer.warn{animation:mpWarn 1s ease-in-out infinite}
+@keyframes mpWarn{50%{text-shadow:0 0 26px rgba(255,196,0,.75),0 2px 10px rgba(0,0,0,.7)}}
+.mp-result-list li.winner{box-shadow:inset 0 0 0 1px rgba(166,232,192,.25),0 0 24px rgba(166,232,192,.08)}
