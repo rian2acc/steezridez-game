@@ -42,6 +42,9 @@
   const MAX_DIST_RATE = 190;
   const MAX_SCORE_TOTAL = 50000000;
   const MAX_DIST_TOTAL = 200000;
+  const RIVAL_COLORS = ['#FFD23F', '#5AD1FF', '#FF7AA8', '#A6E8C0'];
+  const TICK_MS = 100;
+  const MIN_PITCH = -0.8, MAX_PITCH = 1.7;
 
   const state = {
     role: null,
@@ -58,6 +61,9 @@
     tickTimer: null,
     stateTimer: null,
     countdownTimers: [],
+    live: new Map(),
+    liveRaf: 0,
+    liveLast: 0,
     screen: 'home'
   };
 
@@ -78,6 +84,23 @@
   }
   function finiteNum(v) {
     return typeof v === 'number' && isFinite(v) ? v : null;
+  }
+  function clampNum(v, lo, hi, dflt) {
+    const n = finiteNum(v);
+    return n === null ? dflt : Math.max(lo, Math.min(hi, n));
+  }
+  function cleanBike(v) {
+    return typeof v === 'string' && /^[a-z0-9]{1,12}$/i.test(v) ? v.toLowerCase() : '';
+  }
+  function rivalColor(id) {
+    if (!state.lobby) return RIVAL_COLORS[0];
+    let n = 0;
+    for (const p of state.lobby.players) {
+      if (p.id === state.myId) continue;
+      if (p.id === id) return RIVAL_COLORS[n % RIVAL_COLORS.length];
+      n++;
+    }
+    return RIVAL_COLORS[0];
   }
   function peerErrorText(err, action) {
     const type = err && err.type ? String(err.type) : '';
@@ -145,6 +168,58 @@
     if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
     if (state.stateTimer) { clearInterval(state.stateTimer); state.stateTimer = null; }
   }
+  function stopLive() {
+    if (state.liveRaf) { cancelAnimationFrame(state.liveRaf); state.liveRaf = 0; }
+    state.live.clear();
+    window.__SG_RIVALS = [];
+  }
+  function startLive() {
+    stopLive();
+    state.liveLast = performance.now();
+    const frame = now => {
+      state.liveRaf = 0;
+      const m = state.match;
+      if (!m || !m.active || m.ended) { window.__SG_RIVALS = []; return; }
+      const dt = Math.min(0.1, Math.max(0.001, (now - state.liveLast) / 1000));
+      state.liveLast = now;
+      const k = 1 - Math.exp(-dt * 12);
+      const out = [];
+      for (const e of state.live.values()) {
+        if (!e.has) continue;
+        if (e.riding) {
+          e.rx += (e.tx - e.rx) * k;
+          e.rth += (e.tth - e.rth) * k;
+        }
+        out.push({ n: e.name, b: e.bike, x: e.rx, th: e.rth, c: e.color, on: e.riding });
+      }
+      window.__SG_RIVALS = out;
+      state.liveRaf = requestAnimationFrame(frame);
+    };
+    state.liveRaf = requestAnimationFrame(frame);
+  }
+  function ingestLive(players) {
+    if (!Array.isArray(players) || !state.match || !state.match.active || state.match.ended) return;
+    const seen = new Set();
+    for (const p of players) {
+      if (!p || typeof p.id !== 'string' || p.id === state.myId) continue;
+      seen.add(p.id);
+      let e = state.live.get(p.id);
+      if (!e) {
+        e = { id: p.id, rx: 0, rth: 0, tx: 0, tth: 0, has: false, name: '', bike: '', riding: false, color: '' };
+        state.live.set(p.id, e);
+      }
+      if (!e.color) e.color = rivalColor(p.id);
+      e.name = cleanName(p.name);
+      e.bike = cleanBike(p.bike);
+      const riding = !!p.riding;
+      const nx = clampNum(p.x, 0, MAX_DIST_TOTAL, 0);
+      const nth = clampNum(p.th, MIN_PITCH, MAX_PITCH, 0);
+      const was = e.riding;
+      if (!e.has || !was || Math.abs(nx - e.tx) > 12) { e.rx = nx; e.rth = nth; }
+      e.tx = nx; e.tth = nth; e.has = true; e.riding = riding;
+    }
+    for (const id of state.live.keys()) if (!seen.has(id)) state.live.delete(id);
+  }
   function setBusy(id, busy, text) {
     const b = $(id);
     if (!b) return;
@@ -203,6 +278,7 @@
       state.peer = null;
     }
     clearTimers();
+    stopLive();
   }
   function resetSession() {
     closePeer();
@@ -255,7 +331,7 @@
       state.lobby.status = 'lobby';
       state.lobby.settings = settings;
       if (!state.lobby.players.length) {
-        state.lobby.players = [{ id: state.myId, name: state.myName, isHost: true, connected: true, score: 0, distance: 0, finished: false, finishTime: null }];
+        state.lobby.players = [{ id: state.myId, name: state.myName, isHost: true, connected: true, score: 0, distance: 0, finished: false, finishTime: null, x: 0, th: 0, bike: '', riding: false }];
       } else {
         const hostPlayer = state.lobby.players.find(p => p.isHost);
         if (hostPlayer) hostPlayer.id = state.myId;
@@ -310,7 +386,7 @@
         const old = state.conns.get(playerId);
         if (old && old.conn !== conn) { try { old.conn.close(); } catch (e) {} }
         const existing = state.lobby.players.find(p => p.id === playerId);
-        const player = existing || { id: playerId, name, isHost: false, connected: true, score: 0, distance: 0, finished: false, finishTime: null };
+        const player = existing || { id: playerId, name, isHost: false, connected: true, score: 0, distance: 0, finished: false, finishTime: null, x: 0, th: 0, bike: '', riding: false };
         player.name = name;
         player.connected = true;
         state.conns.set(playerId, { conn, player });
@@ -337,10 +413,12 @@
           if (finishTime === null || finishTime < 0) return;
         }
         if (score > MAX_SCORE_TOTAL || distance > MAX_DIST_TOTAL) return;
-        if (score < player.score - 0.5 || distance < player.distance - 0.5) return;
+        if (score < player.score - 0.5) return;
+        if (msg.riding !== undefined && typeof msg.riding !== 'boolean') return;
         const elapsed = Math.max(0.5, (performance.now() - m.startPerf) / 1000) + 1.5;
         if (score > Math.min(MAX_SCORE_TOTAL, elapsed * MAX_SCORE_RATE)) return;
-        if (distance > Math.min(MAX_DIST_TOTAL, elapsed * MAX_DIST_RATE)) return;
+        const maxDist = Math.min(MAX_DIST_TOTAL, elapsed * MAX_DIST_RATE + 8);
+        if (distance > maxDist) return;
         if (msg.finished) {
           if (m.settings.mode !== 'race' || player.finished) return;
           if (finishTime === null || finishTime <= 0) return;
@@ -353,6 +431,11 @@
         }
         player.score = score;
         player.distance = distance;
+        const liveX = finiteNum(msg.x);
+        player.x = liveX === null ? distance : Math.max(0, Math.min(maxDist, liveX));
+        player.th = clampNum(msg.th, MIN_PITCH, MAX_PITCH, 0);
+        player.riding = msg.riding === undefined ? true : !!msg.riding;
+        if (msg.bike !== undefined) player.bike = cleanBike(msg.bike);
       } else if (msg.t === 'final') {
         const m = state.match;
         if (!m || !m.ended || m.settings.mode !== 'stunt') return;
@@ -403,6 +486,7 @@
     }
     if (state.match && state.match.active && !state.match.ended && state.lobby.players.length < 2) {
       stopLoops();
+      stopLive();
       state.match = null;
       state.lobby.status = 'lobby';
       resetPlayerStats();
@@ -449,7 +533,8 @@
     broadcast({ t: 'tick', status: state.lobby.status, players: state.lobby.players.map(p => ({
       id: p.id, name: p.name, isHost: !!p.isHost, connected: true,
       score: Number(p.score) || 0, distance: Number(p.distance) || 0,
-      finished: !!p.finished, finishTime: p.finishTime == null ? null : Number(p.finishTime)
+      finished: !!p.finished, finishTime: p.finishTime == null ? null : Number(p.finishTime),
+      x: Number(p.x) || 0, th: Number(p.th) || 0, bike: cleanBike(p.bike), riding: !!p.riding
     })) });
   }
 
@@ -572,7 +657,7 @@
       state.countdownTimers.push(to);
     } else if (msg.t === 'tick') {
       if (state.role !== 'guest' || !state.lobby || !state.match) return;
-      if (Array.isArray(msg.players)) state.lobby.players = msg.players.slice(0, MAX_PLAYERS);
+      if (Array.isArray(msg.players)) { state.lobby.players = msg.players.slice(0, MAX_PLAYERS); ingestLive(state.lobby.players); }
       if (msg.status) state.lobby.status = msg.status;
       renderMatchHud();
     } else if (msg.t === 'finish') {
@@ -703,6 +788,7 @@
   function resetPlayerStats() {
     for (const p of state.lobby.players) {
       p.score = 0; p.distance = 0; p.finished = false; p.finishTime = null;
+      p.x = 0; p.th = 0; p.bike = ''; p.riding = false;
     }
   }
   function hostStartMatch() {
@@ -760,6 +846,9 @@
       banked: 0,
       current: 0,
       distance: 0,
+      x: 0,
+      th: 0,
+      bike: '',
       finished: false,
       finishTime: null,
       finishedSent: false,
@@ -769,6 +858,7 @@
     };
     state.result = null;
     state.lobby.status = 'playing';
+    startLive();
     hideHudMsg();
     $('mpResult').hidden = true;
     $('mpHud').hidden = false;
@@ -791,11 +881,15 @@
   function localSnapshot() {
     const s = hook && hook.getState ? hook.getState() : { state: '', score: 0, distance: 0 };
     const m = state.match;
-    if (!m) return { score: 0, distance: 0, finished: false, finishTime: null, state: s.state || '', crashed: false };
+    if (!m) return { score: 0, distance: 0, finished: false, finishTime: null, state: s.state || '', crashed: false, x: 0, th: 0, bike: '', riding: false };
     const gs = s.state || '';
     if (gs === 'play') {
       m.current = Math.max(0, Number(s.score) || 0);
       m.distance = Math.max(0, Number(s.distance) || 0);
+      const pt = finiteNum(s.pitch);
+      m.x = m.distance;
+      m.th = pt === null ? 0 : Math.max(MIN_PITCH, Math.min(MAX_PITCH, pt));
+      m.bike = cleanBike(s.bikeId);
       if (m.settings.mode === 'race' && !m.finished && m.distance >= m.settings.distance) {
         m.finished = true;
         m.finishTime = Math.max(0, (performance.now() - m.startPerf) / 1000);
@@ -820,7 +914,11 @@
       finished: !!m.finished,
       finishTime: m.finishTime,
       state: gs,
-      crashed: gs === 'end' || gs === 'crashed'
+      crashed: gs === 'end' || gs === 'crashed',
+      x: m.x || 0,
+      th: m.th || 0,
+      bike: m.bike || '',
+      riding: gs === 'play'
     };
   }
   function updateHostPlayerEntry(snap) {
@@ -832,16 +930,19 @@
     p.distance = sn.distance;
     p.finished = sn.finished;
     p.finishTime = sn.finishTime;
+    if (sn.x !== undefined) { p.x = sn.x; p.th = sn.th; p.bike = sn.bike; p.riding = !!sn.riding; }
+    else p.riding = false;
   }
   function startHostLoop() {
     stopLoops();
-    state.tickTimer = setInterval(hostTick, 200);
+    state.tickTimer = setInterval(hostTick, TICK_MS);
     hostTick();
   }
   function hostTick() {
     if (state.role !== 'host' || !state.match || !state.match.active) return;
     const m = state.match;
     updateHostPlayerEntry();
+    ingestLive(state.lobby.players);
     if (m.settings.mode === 'race' && m.finished && !m.ended) {
       hostDeclareRaceWinner(state.myId, m.finishTime);
       return;
@@ -855,7 +956,7 @@
   }
   function startGuestLoop() {
     stopLoops();
-    state.stateTimer = setInterval(guestTick, 200);
+    state.stateTimer = setInterval(guestTick, TICK_MS);
     guestTick();
   }
   function guestTick() {
@@ -863,8 +964,8 @@
     const m = state.match;
     const snap = localSnapshot();
     const me = state.lobby.players.find(p => p.id === state.myId);
-    if (me) { me.score = snap.score; me.distance = snap.distance; me.finished = snap.finished; me.finishTime = snap.finishTime; }
-    sendToHost({ t: 'state', score: snap.score, distance: snap.distance, finished: snap.finished, finishTime: snap.finishTime });
+    if (me) { me.score = snap.score; me.distance = snap.distance; me.finished = snap.finished; me.finishTime = snap.finishTime; me.x = snap.x; me.th = snap.th; me.bike = snap.bike; me.riding = snap.riding; }
+    sendToHost({ t: 'state', score: snap.score, distance: snap.distance, finished: snap.finished, finishTime: snap.finishTime, x: snap.x, th: snap.th, bike: snap.bike, riding: snap.riding });
     if (m.settings.mode === 'race' && snap.finished && !m.finishedSent && !m.ended) {
       m.finishedSent = true;
       sendToHost({ t: 'finish', time: snap.finishTime });
@@ -1022,7 +1123,9 @@
         const div = document.createElement('div');
         div.className = 'mp-hud-player' + (p.id === state.myId ? ' me' : '') + ((s.mode === 'race' && p.finished) ? ' done' : '');
         const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = '#' + (i + 1); div.appendChild(rk);
-        const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name || 'Rider'; div.appendChild(nm);
+        const nm = document.createElement('span'); nm.className = 'nm';
+        if (p.id !== state.myId) { const dot = document.createElement('i'); dot.className = 'live-dot'; dot.style.background = rivalColor(p.id); nm.appendChild(dot); }
+        nm.appendChild(document.createTextNode(p.name || 'Rider')); div.appendChild(nm);
         const val = document.createElement('span'); val.className = 'val';
         if (s.mode === 'stunt') val.textContent = Math.round(Number(p.score) || 0) + ' pts';
         else if (p.finished) val.textContent = (Number(p.finishTime) || 0).toFixed(1) + ' s';
@@ -1034,6 +1137,7 @@
   }
   function showResult(result) {
     if (!result) return;
+    stopLive();
     state.lobby.status = 'result';
     $('mpResult').hidden = false;
     $('mpHud').hidden = true;
@@ -1081,6 +1185,7 @@
   function returnToLobby() {
     const host = isHost();
     stopLoops();
+    stopLive();
     clearTimers();
     state.match = null;
     state.result = null;
