@@ -5,7 +5,7 @@ Steezridez is a free motorcycle wheelie game for the browser. Balance the gas, h
 ## Play
 
 - Live: <https://rian2acc.github.io/steezridez-game/>
-- Local: `python3 -m http.server 3000 --directory game`, then open <http://localhost:3000>.
+- Local: `python3 -m http.server 3000` in this repository, then open <http://localhost:3000>.
 
 ## Controls
 
@@ -27,20 +27,21 @@ The full trick list is in the in-game **How to ride** screen.
 
 ## Features
 
-- Free ride, Jump Trails (Dirt and Snow), Cop Chase and Multiplayer.
-- Garage with bikes, mods, paint, rider gear and saved builds.
-- Daily challenge, records, ghosts and combo discovery.
+- Free ride, Jump Trails (Dirt and Snow), Cop Chase, Practice and Multiplayer.
+- Garage with bikes, mods, paint, lighting, rider gear and saved builds.
+- Practice lessons and combo drills, ride replays, weather and time-of-day settings, and custom HUD layouts.
+- Records, ghosts and combo discovery.
 - Save data lives in `localStorage` under `steezycentral_v6`.
 
 ## Multiplayer
 
 Multiplayer uses PeerJS (WebRTC) over the static build. A host creates a lobby with a 6-character code; up to 4 players join and play Stunt or Race. The host is authoritative and rejects invalid or implausible guest messages (wrong types or sizes, scores or distance growing too fast, backward jumps, finish times that do not fit the distance).
 
-STUN servers are included and work on most home networks. On strict networks a TURN relay is needed. Do not commit TURN credentials to the repository. Either set `window.STEEZY_TURN = { urls, username, credential }` before a peer is created (for example from a separate local config script), or replace the `TURN_PLACEHOLDER` values in `game/assets/mp.js` locally. Without credentials the placeholder is ignored.
+STUN servers are included and work on most home networks. On strict networks a TURN relay is needed. Do not commit TURN credentials to the repository. Either set `window.STEEZY_TURN = { urls, username, credential }` before a peer is created (for example from a separate local config script), or replace the `TURN_PLACEHOLDER` values in `assets/mp.js` locally. Without credentials the placeholder is ignored.
 
 ## Promo codes
 
-Promo codes are checked in the browser. Codes are stored as salted SHA-256 hashes in `game/assets/game.12111bdb.js`. Five failed attempts lock the form for 60 seconds. Because there is no backend, this makes guessing harder but does not stop an offline attack; a server-side check would be needed for strong protection. Codes already redeemed in older saves stay redeemed.
+Promo codes are checked in the browser. Codes are stored as salted SHA-256 hashes in `assets/game.cb1fb691.js`. Five failed attempts lock the form for 60 seconds. Because there is no backend, this makes guessing harder but does not stop an offline attack; a server-side check would be needed for strong protection. Codes already redeemed in older saves stay redeemed.
 
 ## Save data
 
@@ -54,9 +55,9 @@ Christmas Village is seasonal. It is visible from December 1 to January 6 (local
 
 ## Project layout
 
-- `game/` – working game files (`index.html`, `assets/…`)
-- `original/` – reference copy, read-only
-- `FEATURES.md` – code and feature analysis
+- `index.html` – game page
+- `assets/` – game build (`game.cb1fb691.js`, `style.7eebb205.css`, `mp.js`, …)
+- `.github/workflows/pages.yml` – GitHub Pages deploy
 
 ## License
 
